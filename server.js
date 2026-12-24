@@ -15,9 +15,14 @@ const PORT = ENV_PORT && ENV_PORT !== NGINX_PORT ? ENV_PORT : DEFAULT_PORT;
 const HOST = '0.0.0.0';
 
 const RELEASE_DOWNLOADS = new Map([
+  ['project-grim.zip', {
+    file: 'project-grim.zip',
+    label: '盗掘ダッシュ！ / PROJECT GRIM 提出用軽量パッケージ（推奨）',
+    detail: '軽量化済み実行ファイル一式（HTML/CSS/JS/PWA/アイコン/参照画像153点・開発ファイル除外）',
+  }],
   ['toukutsu-dash-v10.0-game-jam-edition.zip', {
     file: 'toukutsu-dash-v10.0-game-jam-edition.zip',
-    label: '盗掘ダッシュ！ Ver.10.0 ゲームジャム提出用パッケージ（推奨）',
+    label: '盗掘ダッシュ！ Ver.10.0 ゲームジャム提出用パッケージ',
     detail: '実行用HTML/CSS/JS/PWA＋アイコン＋参照画像153点のみ（開発ファイル除外）',
   }],
   ['project-grim-v10.0-game-jam-edition.zip', {

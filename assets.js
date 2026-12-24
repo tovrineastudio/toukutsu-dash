@@ -468,7 +468,7 @@ export const assets = {
   // ---------------------------------------------------------------------------
   effects: {},
   panels: {
-    title: './public/assets/aistudio/title_a16f9a20.png',
+    title: './public/assets/aistudio/title_a16f9a20.webp',
     intro: null, // 全ステージ共通フォールバック導入画像 (任意)
     introByStage: {
       // 正式ストーリーイラスト (2240x1040px / 縦横比 28:13)
@@ -484,7 +484,7 @@ export const assets = {
     },
     cleared: null,
     failed: null,
-    ending: './public/assets/aistudio/ending_beb2471b.png',
+    ending: './public/assets/aistudio/ending_beb2471b.webp',
   },
   ui: {
     logo: './public/assets/aistudio/logo_987d1df5.webp',

@@ -6,8 +6,8 @@
 const PWA_BUILD = {
   "appId": "nox-lume-project-grim",
   "version": "10.0.0",
-  "coreVersion": "10.0.0-08f4915b01",
-  "assetsVersion": "4ef7719544",
+  "coreVersion": "10.0.0-c58c73dcaf",
+  "assetsVersion": "72c576c37c",
   "coreFiles": [
     "./index.html",
     "./style.css",
@@ -41,7 +41,7 @@ const PWA_BUILD = {
     "./public/assets/aistudio/jump_button_529484d7.webp",
     "./public/assets/aistudio/jump_button_pressed_b8d6ce0e.webp",
     "./public/assets/aistudio/logo_987d1df5.webp",
-    "./public/assets/aistudio/title_a16f9a20.png"
+    "./public/assets/aistudio/title_a16f9a20.webp"
   ],
   "assetFiles": [
     "./public/assets/aistudio/arrow_8565e7ad.webp",
@@ -70,7 +70,7 @@ const PWA_BUILD = {
     "./public/assets/aistudio/domino_f0ac69c7.webp",
     "./public/assets/aistudio/emperor_defeat_df5c4437.webp",
     "./public/assets/aistudio/emperor_run_1cddbc94.webp",
-    "./public/assets/aistudio/ending_beb2471b.png",
+    "./public/assets/aistudio/ending_beb2471b.webp",
     "./public/assets/aistudio/executioner_defeat_51b70ecd.webp",
     "./public/assets/aistudio/executioner_run_d064e09c.webp",
     "./public/assets/aistudio/gear_0c6c7417.webp",
@@ -177,7 +177,7 @@ const PWA_BUILD = {
     "./public/assets/aistudio/statue_cb663e53.webp",
     "./public/assets/aistudio/switch_base_56de9211.webp",
     "./public/assets/aistudio/switch_pressed_0167179c.webp",
-    "./public/assets/aistudio/title_a16f9a20.png",
+    "./public/assets/aistudio/title_a16f9a20.webp",
     "./public/assets/aistudio/tomb_far_458eec27.webp",
     "./public/assets/aistudio/tomb_fg_48958329.webp",
     "./public/assets/aistudio/tomb_mid_43849ad1.webp",
