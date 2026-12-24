@@ -1,36 +1,66 @@
-export const ui = {
-  version: 'Ver.10.0',
-  edition: 'GAME JAM EDITION',
-  title: '盗掘ダッシュ！',
-  genre: 'Ver.10.0 GAME JAM EDITION',
-  genreLabel: 'ワンボタン・トラップアクション',
-  credit: 'Developed by Tovrinea Studio',
-  copyright: '© 2026 Tovrinea Studio',
-  hook: '避けた罠に、敵だけを誘い込め。七つの伝説の財宝を奪い、怒り狂う死者たちを罠へ落として逃げ切れ！',
-  start: 'ゲームを始める',
-  resume: '続きから始める',
-  run: '走り出す',
-  retry: 'もう一度走る',
-  retryWait: '態勢を立て直し中…',
-  next: '次のステージへ',
-  nextVault: '最後の宝物殿へ',
-  back: 'タイトルへ',
-  clear: 'ステージクリア',
-  failed: '逃走失敗',
-  ending: '懲りない墓荒らし',
-  pauseTitle: '一時停止',
-  pauseStory: 'ちょっと一息。準備ができたら逃走を再開しよう。\n（SPACE / クリック / P / ESC で再開）',
-  resumePlay: '逃走を再開',
-  grimCatchphrase: '「今度こそ楽な仕事だ！」',
-  epilogue: 'ついに呪いを解き、莫大な財宝を手に入れたグリム。これで一生、働かずに暮らせる！ しかし、財宝の中には別の呪いが眠っていた……。',
-  tip: '死者の頭上の♥が耐久力。高く飛ぶ矢は見送るだけでなく、通過後に跳べば後方の死者を狙える。スイッチや崩れる床は踏んで走り抜けるのも手だ。',
-  jump: '一斉ジャンプ！',
-  airborne: '空中（着地待ち）',
-  buffered: '着地ジャンプ予約',
-  landed: '着地・跳躍OK',
-  lastOne: name => `あと1体！ ${name} を仕留めろ！`,
-  allDefeated: '死者全滅！出口へ走れ！',
-  chainLabel: type => ({
+import { getLang, isEn, tActorName, tTrapLabel } from './i18n.js?v=20261210-1';
+
+const UI_LOCALES = {
+  ja: {
+    title: '盗掘ダッシュ！',
+    genreLabel: 'ワンボタン・トラップアクション',
+    hook: '避けた罠に、敵だけを誘い込め。七つの伝説の財宝を奪い、怒り狂う死者たちを罠へ落として逃げ切れ！',
+    start: 'ゲームを始める',
+    resume: '続きから始める',
+    run: '走り出す',
+    retry: 'もう一度走る',
+    retryWait: '態勢を立て直し中…',
+    next: '次のステージへ',
+    nextVault: '最後の宝物殿へ',
+    back: 'タイトルへ',
+    clear: 'ステージクリア',
+    failed: '逃走失敗',
+    ending: '懲りない墓荒らし',
+    pauseTitle: '一時停止',
+    pauseStory: 'ちょっと一息。準備ができたら逃走を再開しよう。\n（SPACE / クリック / P / ESC で再開）',
+    resumePlay: '逃走を再開',
+    grimCatchphrase: '「今度こそ楽な仕事だ！」',
+    epilogue: 'ついに呪いを解き、莫大な財宝を手に入れたグリム。これで一生、働かずに暮らせる！ しかし、財宝の中には別の呪いが眠っていた……。',
+    tip: '死者の頭上の♥が耐久力。高く飛ぶ矢は見送るだけでなく、通過後に跳べば後方の死者を狙える。スイッチや崩れる床は踏んで走り抜けるのも手だ。',
+    jump: '一斉ジャンプ！',
+    airborne: '空中（着地待ち）',
+    buffered: '着地ジャンプ予約',
+    landed: '着地・跳躍OK',
+    allDefeated: '死者全滅！出口へ走れ！',
+    replay: '最初から挑む',
+  },
+  en: {
+    title: 'Tomb Dash!',
+    genreLabel: 'One-Button Trap Action',
+    hook: 'Dodge the traps. Make the dead fall for them. Snatch seven legendary relics and lure the furious dead straight into doom!',
+    start: 'START GAME',
+    resume: 'CONTINUE',
+    run: 'RUN!',
+    retry: 'RETRY',
+    retryWait: 'Catching breath…',
+    next: 'NEXT STAGE',
+    nextVault: 'TO THE GRAND VAULT',
+    back: 'BACK TO TITLE',
+    clear: 'STAGE CLEAR',
+    failed: 'BUSTED!',
+    ending: 'The Tomb Raider Who Never Learns',
+    pauseTitle: 'PAUSED',
+    pauseStory: 'Take a breather. Ready to keep running?\n(SPACE / Click / P / ESC to resume)',
+    resumePlay: 'RESUME',
+    grimCatchphrase: '"Easy money this time!"',
+    epilogue: 'At last, the curse is broken and Grim has a mountain of treasure — enough to never work another day! Too bad another cursed skull is already hiding inside his loot…',
+    tip: 'Hearts above the dead show their HP. Wait for high arrows to pass before jumping to nail pursuers behind you, and step right onto switches or crumbling floors.',
+    jump: 'SYNC JUMP!',
+    airborne: 'Mid-air (wait to land)',
+    buffered: 'Jump queued!',
+    landed: 'Ready to jump',
+    allDefeated: 'ALL DEAD DOWN! RUN FOR THE EXIT!',
+    replay: 'PLAY FROM START',
+  },
+};
+
+const CHAIN_LABELS = {
+  ja: {
     'switch->domino': 'スイッチ連鎖！',
     'switch->collapse': '氷床崩落連鎖！',
     'switch->spawner': '氷柱落下連鎖！',
@@ -41,32 +71,25 @@ export const ui = {
     'deadTouch->explosion': '火薬樽起爆！',
     'hammer->collapse': 'ハンマー床破壊！',
     'seesaw->launch': 'シーソー打ち上げ！',
-  }[type] || '連鎖発動！'),
-  resumeAt: (index, name) => '再開地点　' + ui.stage(index) + '・' + name,
-  progress: (cleared, total) => 'クリア済み ' + cleared + ' / ' + total,
-  replay: '最初から挑む',
-  loot: name => '財宝　' + name,
-  relicProgress: (collected, total) => `伝説の財宝 ${collected}/${total}`,
-  stage: index => (index === 7 ? 'FINAL STAGE' : 'STAGE ' + String(index + 1).padStart(2, '0')),
-  // Cumulative clear/fail tally (never falsely labeled as simultaneous!)
-  totalDefeated: (defeated, total) => `撃退 ${defeated} / ${total}体`,
-  // In-game simultaneous/chain defeat callout (only >= 2 in same burst/chain!)
-  multiDefeat: (count, causeLabel = '') => {
-    if (count >= 2) return causeLabel ? `同時撃退 ${count}体!!（${causeLabel}）` : `同時撃退 ${count}体!!`;
-    return causeLabel ? `${causeLabel}で撃破！` : '撃退！';
+    _fallback: '連鎖発動！',
   },
-  finalKillSub: (label, actorName, chainType = null) => {
-    if (chainType) return `${label}で撃破！（${ui.chainLabel(chainType)}・${actorName}）`;
-    return `${label}で撃破！（${actorName}）`;
+  en: {
+    'switch->domino': 'SWITCH CHAIN!',
+    'switch->collapse': 'ICE COLLAPSE CHAIN!',
+    'switch->spawner': 'ICICLE DROP CHAIN!',
+    'boulder->domino': 'BOULDER DOMINO!',
+    'snowball->domino': 'SNOWBALL DOMINO!',
+    'cannonball->explosion': 'CANNONBALL BLAST!',
+    'chainBarrel->explosion': 'CHAIN EXPLOSION!',
+    'deadTouch->explosion': 'KEG DETONATION!',
+    'hammer->collapse': 'HAMMER FLOOR SMASH!',
+    'seesaw->launch': 'SEESAW LAUNCH!',
+    _fallback: 'CHAIN TRIGGERED!',
   },
-  hintAction: kind => ({
-    overhead: '通過後に跳ぶ',
-    switch: '跳ばずに踏む',
-    ground: '早跳び狙い',
-  }[kind] || '狙い直し'),
-  damageCombo: count => (count >= 2 ? `${count}連続 HIT!` : '1 HIT!'),
-  tally: (count, totalHp) => `追跡者 ${count} 体 / 合計HP ${totalHp}`,
-  reasons: {
+};
+
+const REASONS = {
+  ja: {
     spike: '地面のトゲに触れた。',
     pit: '落とし穴に落ちた。',
     deck: '崩れた甲板の隙間へ落ちた。',
@@ -113,8 +136,237 @@ export const ui = {
     barrelBomb: '爆発する樽に巻き込まれた。',
     remaining: '出口に着いたが、死者が生き残っていた。',
   },
+  en: {
+    spike: 'Stepped right onto the floor spikes.',
+    pit: 'Tumbled straight into a pitfall.',
+    deck: 'Dropped through the broken ship deck.',
+    lava: 'Plunged into a glowing lava chasm.',
+    collapse: 'Fell through a crumbling floor.',
+    roof: 'Slammed into the ceiling spikes.',
+    blade: 'Sliced up by an overhead spinning blade.',
+    gear: 'Got chewed up by a giant gear.',
+    low: 'Tripped over a low obstacle.',
+    wall: 'Failed to clear the stone ledge.',
+    pulse: 'Skewered by a pop-up floor spear.',
+    press: 'Flattened by a falling stone crusher.',
+    pendulum: 'Clobbered by a swinging pendulum.',
+    hammer: 'Sent flying by a swinging hammer.',
+    firebar: 'Roasted by a spinning fire bar.',
+    chomp: 'Chomped by a man-eating plant.',
+    snake: 'Bitten by a giant ambush snake.',
+    hand: 'Snatched by a giant skeletal hand.',
+    mimic: 'Bitten by a sneaky treasure mimic.',
+    flame: 'Scorched by a roaring flame pillar.',
+    lavaWave: 'Swallowed by a surging lava wave.',
+    arrow: 'Shot down by an incoming arrow.',
+    poisonArrow: 'Clipped by a flying poison arrow.',
+    spear: 'Skewered by a flying spear.',
+    axe: 'Struck by a hurled battle axe.',
+    boomerang: 'Smacked by a returning giant boomerang.',
+    cannonball: 'Blasted away by a cannonball.',
+    fireball: 'Singed by an incoming fireball.',
+    boulder: 'Run over by a rolling boulder.',
+    ironBall: 'Smashed by a bouncing iron ball.',
+    barrel: 'Bowled over by a rolling barrel.',
+    snowball: 'Swallowed by a giant rolling snowball.',
+    skull: 'Bonked by a bouncing skull.',
+    lavaBall: 'Direct hit from a bouncing magma shot.',
+    rock: 'Crushed by a falling rock.',
+    icicle: 'Skewered by a falling icicle.',
+    arrowRain: 'Caught in a rain of arrows.',
+    statue: 'Squashed by a falling stone statue.',
+    ember: 'Scorched by raining magma shots.',
+    lightning: 'Zapped by a bolt of lightning.',
+    ghostSwarm: 'Haunted by a swooping ghost swarm.',
+    domino: 'Flattened by a toppling domino pillar.',
+    explosion: 'Caught in a powder keg blast.',
+    barrelBomb: 'Blown up by an exploding keg.',
+    remaining: 'Reached the exit — but some of the dead are still standing!',
+  },
+};
+
+const loc = () => UI_LOCALES[getLang()] || UI_LOCALES.ja;
+
+export const ui = {
+  version: 'Ver.10.0',
+  edition: 'GAME JAM EDITION',
+  genre: 'Ver.10.0 GAME JAM EDITION',
+  credit: 'Developed by Tovrinea Studio',
+  copyright: '© 2026 Tovrinea Studio',
+
+  get title() { return loc().title; },
+  get genreLabel() { return loc().genreLabel; },
+  get hook() { return loc().hook; },
+  get start() { return loc().start; },
+  get resume() { return loc().resume; },
+  get run() { return loc().run; },
+  get retry() { return loc().retry; },
+  get retryWait() { return loc().retryWait; },
+  get next() { return loc().next; },
+  get nextVault() { return loc().nextVault; },
+  get back() { return loc().back; },
+  get clear() { return loc().clear; },
+  get failed() { return loc().failed; },
+  get ending() { return loc().ending; },
+  get pauseTitle() { return loc().pauseTitle; },
+  get pauseStory() { return loc().pauseStory; },
+  get resumePlay() { return loc().resumePlay; },
+  get grimCatchphrase() { return loc().grimCatchphrase; },
+  get epilogue() { return loc().epilogue; },
+  get tip() { return loc().tip; },
+  get jump() { return loc().jump; },
+  get airborne() { return loc().airborne; },
+  get buffered() { return loc().buffered; },
+  get landed() { return loc().landed; },
+  get allDefeated() { return loc().allDefeated; },
+  get replay() { return loc().replay; },
+  get reasons() { return REASONS[getLang()] || REASONS.ja; },
+
+  lastOne(name) {
+    const label = tActorName(name);
+    if (isEn()) return `1 LEFT! FINISH ${label}!`;
+    return `あと1体！ ${label} を仕留めろ！`;
+  },
+
+  chainLabel(type) {
+    const map = CHAIN_LABELS[getLang()] || CHAIN_LABELS.ja;
+    return map[type] || map._fallback;
+  },
+
+  resumeAt(index, name) {
+    if (isEn()) return `Resume at ${ui.stage(index)} · ${name}`;
+    return '再開地点　' + ui.stage(index) + '・' + name;
+  },
+
+  progress(cleared, total) {
+    if (isEn()) return `Cleared ${cleared} / ${total}`;
+    return 'クリア済み ' + cleared + ' / ' + total;
+  },
+
+  loot(name) {
+    if (isEn()) return `RELIC: ${name}`;
+    return '財宝　' + name;
+  },
+
+  relicProgress(collected, total) {
+    if (isEn()) return `Relics ${collected}/${total}`;
+    return `伝説の財宝 ${collected}/${total}`;
+  },
+
+  stage(index) {
+    return index === 7 ? 'FINAL STAGE' : 'STAGE ' + String(index + 1).padStart(2, '0');
+  },
+
+  totalDefeated(defeated, total) {
+    if (isEn()) return `Defeated ${defeated} / ${total}`;
+    return `撃退 ${defeated} / ${total}体`;
+  },
+
+  multiDefeat(count, causeLabel = '') {
+    const label = tTrapLabel(causeLabel);
+    if (isEn()) {
+      if (count >= 2) {
+        const prefix = count === 2 ? 'DOUBLE KO!!' : count === 3 ? 'TRIPLE KO!!' : `MULTI KO ×${count}!!`;
+        return label ? `${prefix} (${label})` : prefix;
+      }
+      return label ? `${label} KO!` : 'KO!';
+    }
+    if (count >= 2) return label ? `同時撃退 ${count}体!!（${label}）` : `同時撃退 ${count}体!!`;
+    return label ? `${label}で撃破！` : '撃退！';
+  },
+
+  finalKillSub(label, actorName, chainType = null) {
+    const tLabel = tTrapLabel(label);
+    const tActor = tActorName(actorName);
+    if (isEn()) {
+      if (chainType) return `KO by ${tLabel}! (${ui.chainLabel(chainType)} · ${tActor})`;
+      return `KO by ${tLabel}! (${tActor})`;
+    }
+    if (chainType) return `${tLabel}で撃破！（${ui.chainLabel(chainType)}・${tActor}）`;
+    return `${tLabel}で撃破！（${tActor}）`;
+  },
+
+  hintAction(kind) {
+    if (isEn()) {
+      return {
+        overhead: 'jump after it passes',
+        switch: 'step — no jump',
+        ground: 'jump early',
+      }[kind] || 'try another angle';
+    }
+    return {
+      overhead: '通過後に跳ぶ',
+      switch: '跳ばずに踏む',
+      ground: '早跳び狙い',
+    }[kind] || '狙い直し';
+  },
+
+  damageCombo(count) {
+    if (isEn()) return count >= 2 ? `${count}x HIT COMBO!` : '1 HIT!';
+    return count >= 2 ? `${count}連続 HIT!` : '1 HIT!';
+  },
+
+  tally(count, totalHp) {
+    if (isEn()) return `${count} ${count === 1 ? 'Pursuer' : 'Pursuers'} / ${totalHp} Total HP`;
+    return `追跡者 ${count} 体 / 合計HP ${totalHp}`;
+  },
+
   formatDebrief(summary) {
-    const lines = [ui.reasons[summary.cause] || '罠にかかってしまった。'];
+    if (isEn()) {
+      const lines = [REASONS.en[summary.cause] || 'Got caught in a trap.'];
+      const remList = summary.survivors
+        .slice(0, 3)
+        .map(s => `${tActorName(s.name)} (♥${s.hp}/${s.maxHp})`)
+        .join(', ');
+      const moreCount = summary.survivors.length - 3;
+      const more = moreCount > 0 ? ` +${moreCount} more` : '';
+
+      if (summary.cause === 'remaining') {
+        lines.push(`Still standing: ${remList}${more} (HP ${summary.remainingHp}/${summary.totalHp})`);
+        if (summary.hitCount > 0) {
+          const hitLocs = summary.recentHits.map(h => `${h.pct}% ${tTrapLabel(h.label)}`).join(' / ');
+          lines.push(`Hits landed: ${summary.hitCount} (Recent: ${hitLocs})`);
+        } else {
+          lines.push("Hits landed: 0 (Dodging alone won't stop the dead!)");
+        }
+        const passed = [];
+        for (const s of summary.survivors) {
+          for (const t of s.passedTraps) {
+            const action =
+              t.hintKind === 'overhead'
+                ? ' (jump after it passes)'
+                : t.hintKind === 'ground'
+                  ? ' (jump early)'
+                  : '';
+            const text = `${t.pct}% ${tTrapLabel(t.label)}${action}`;
+            if (!passed.includes(text)) passed.push(text);
+          }
+        }
+        if (passed.length) {
+          lines.push(`Missed traps: ${passed.slice(-2).join(' / ')}`);
+        }
+        if (summary.unpressedSwitches > 0) {
+          const n = summary.unpressedSwitches;
+          lines.push(`${n} unpressed floor ${n === 1 ? 'switch' : 'switches'} (run over it to trigger a chain behind you)`);
+        }
+      } else {
+        const rem = summary.remainingCount;
+        lines.push(`Progress ${summary.progressPct}% / ${rem} dead left (HP ${summary.remainingHp}/${summary.totalHp})`);
+        if (summary.hitCount > 0) {
+          const lastHit = summary.recentHits[summary.recentHits.length - 1];
+          lines.push(`Hits landed: ${summary.hitCount} (Last: ${lastHit.pct}% ${tTrapLabel(lastHit.label)})`);
+        } else if (summary.progressPct >= 20) {
+          lines.push('Hits landed: 0 (Try floor switches, early jumps, or high traps!)');
+        }
+        if (summary.unpressedSwitches > 0) {
+          const n = summary.unpressedSwitches;
+          lines.push(`Jumped over ${n} floor ${n === 1 ? 'switch' : 'switches'} (stay grounded to press)`);
+        }
+      }
+      return lines.join('\n');
+    }
+
+    const lines = [REASONS.ja[summary.cause] || '罠にかかってしまった。'];
     const remList = summary.survivors
       .slice(0, 3)
       .map(s => `${s.name}(♥${s.hp}/${s.maxHp})`)

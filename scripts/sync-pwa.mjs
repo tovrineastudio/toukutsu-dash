@@ -16,6 +16,7 @@ const CORE_FILES = [
   './index.html',
   './style.css',
   './main.js',
+  './i18n.js',
   './pwa.js',
   './assets.js',
   './engine.js',

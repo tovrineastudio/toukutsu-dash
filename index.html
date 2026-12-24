@@ -58,7 +58,7 @@
             <div class="stage"><small id="stage-index"></small><strong id="stage-name"></strong></div>
             <div class="meter"><span id="progress-label">出口まで</span><progress id="progress" max="100" value="0" aria-labelledby="progress-label"></progress></div>
             <div class="count">
-              <small>残りの死者</small>
+              <small id="remaining-label">残りの死者</small>
               <strong id="remaining">0</strong>
               <span id="remaining-hp" class="hp-total"></span>
             </div>
@@ -93,6 +93,10 @@
             </div>
           </section>
           <div class="title-top-actions" id="title-top-actions" data-ui-control="true">
+            <div class="lang-switcher" id="lang-switcher" role="group" aria-label="言語切替" data-ui-control="true">
+              <button id="lang-ja" class="lang-btn" type="button" data-lang-choice="ja" data-ui-control="true" aria-pressed="true">JP</button>
+              <button id="lang-en" class="lang-btn" type="button" data-lang-choice="en" data-ui-control="true" aria-pressed="false">EN</button>
+            </div>
             <button id="btn-fullscreen-title" class="fs-btn fs-title-btn" type="button" data-ui-control="true" data-fullscreen="false" aria-pressed="false" title="全画面表示に切り替え">
               <svg class="fs-icon fs-icon-enter" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M4 9V4h5M4 4l6 6M20 9V4h-5M20 4l-6 6M4 15v5h5M4 20l6-6M20 15v5h-5M20 20l-6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
@@ -112,11 +116,11 @@
           <div id="pwa-install-modal" class="pwa-modal" role="dialog" aria-modal="true" aria-labelledby="pwa-modal-title" data-ui-control="true" hidden>
             <div class="pwa-modal-card" data-ui-control="true">
               <h2 id="pwa-modal-title">ホーム画面へ追加する方法</h2>
-              <p class="pwa-modal-lead">iPhone / iPad では Safari の共有メニューからアプリとしてインストールできます。</p>
+              <p id="pwa-modal-lead" class="pwa-modal-lead">iPhone / iPad では Safari の共有メニューからアプリとしてインストールできます。</p>
               <ol class="pwa-modal-steps">
-                <li>Safari の <strong>共有ボタン（□に↑）</strong> をタップ</li>
-                <li>メニューをスクロールして <strong>「ホーム画面に追加」</strong> を選択</li>
-                <li>右上の <strong>「追加」</strong> をタップすると、次回からホーム画面より全画面で起動できます</li>
+                <li id="pwa-step-1">Safari の <strong>共有ボタン（□に↑）</strong> をタップ</li>
+                <li id="pwa-step-2">メニューをスクロールして <strong>「ホーム画面に追加」</strong> を選択</li>
+                <li id="pwa-step-3">右上の <strong>「追加」</strong> をタップすると、次回からホーム画面より全画面で起動できます</li>
               </ol>
               <button id="pwa-install-close" class="pwa-modal-close" type="button" data-ui-control="true">閉じる</button>
             </div>
@@ -124,13 +128,13 @@
         </div>
         <footer>
           <span id="control"><kbd>SPACE</kbd> / クリック / タップ</span>
-          <span class="objective">死者のHPを全員ゼロにして出口へ</span>
+          <span id="objective" class="objective">死者のHPを全員ゼロにして出口へ</span>
           <span class="credit">© 2026 Tovrinea Studio</span>
         </footer>
       </main>
     </div>
     <div class="pwa-update-bar" id="pwa-update-bar" role="status" aria-live="polite" data-ui-control="true" hidden>
-      <span class="pwa-update-text">最新バージョンが利用可能です</span>
+      <span id="pwa-update-text" class="pwa-update-text">最新バージョンが利用可能です</span>
       <div class="pwa-update-actions">
         <button id="pwa-update-now" class="pwa-update-btn" type="button" data-ui-control="true">今すぐ更新</button>
         <button id="pwa-update-later" class="pwa-update-btn pwa-update-later" type="button" data-ui-control="true">あとで</button>

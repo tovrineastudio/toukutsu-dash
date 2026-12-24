@@ -9,6 +9,7 @@ import { assets, getPanelCandidates, normalizeEntry, preloadAsset, resolvePanelA
 import { VfxSystem, classifyCause } from './vfx.js?v=20261210-1';
 import { TITLE_COPY, ENDING_STORY, getStageStory, countCollectedRelics } from './story.js?v=20261210-1';
 import { initPwa, isMobilePwaMode, isPwaMode } from './pwa.js?v=20261210-1';
+import { getLang, setLang, onLangChange, sys, tStageName, tLootName } from './i18n.js?v=20261210-1';
 
 const $ = id => document.getElementById(id);
 const canvas = $('world');
@@ -50,7 +51,7 @@ let prevRem = -1;
 let prevHp = -1;
 let firstCausalDefeatShown = false;
 
-document.title = `${ui.title} — ${ui.genre} | Tovrinea Studio`;
+document.title = sys().docTitle;
 
 function triggerShake(power, duration = 0.14) {
   if (!settings.shake) return;
@@ -141,8 +142,10 @@ function showFsNotice(message, durationMs = 3600) {
 function syncFullscreenButtonsVisibility() {
   const titleBtn = $('btn-fullscreen-title');
   const headerBtn = $('toggle-fullscreen');
+  const langSwitcher = $('lang-switcher');
   const hideForMobilePwa = isMobilePwaMode();
   const onTitle = scene === 'title';
+  if (langSwitcher) langSwitcher.hidden = !onTitle;
   if (titleBtn) titleBtn.hidden = hideForMobilePwa || !onTitle;
   if (headerBtn) headerBtn.hidden = hideForMobilePwa || onTitle;
 }
@@ -150,7 +153,8 @@ function syncFullscreenButtonsVisibility() {
 function syncFullscreenUi() {
   const active = Boolean(getFullscreenElement());
   const label = active ? 'EXIT FULLSCREEN' : 'FULLSCREEN';
-  const titleText = active ? '全画面表示を解除' : '全画面表示に切り替え';
+  const copy = sys();
+  const titleText = active ? copy.fsExitAttr : copy.fsEnterAttr;
   document.documentElement.dataset.fullscreen = String(active);
   document.documentElement.dataset.standalone = String(isStandaloneMode());
 
@@ -182,7 +186,7 @@ async function toggleFullscreen() {
         document.webkitExitFullscreen();
       }
     } catch {
-      showFsNotice('全画面表示を解除できませんでした。ESCキーなどをお試しください。');
+      showFsNotice(sys().fsExitError);
     } finally {
       syncFullscreenUi();
       scheduleResizeBurst();
@@ -191,19 +195,15 @@ async function toggleFullscreen() {
   }
 
   if (isStandaloneMode()) {
-    showFsNotice('ホーム画面Webアプリとして全画面表示中です。', 3000);
+    showFsNotice(sys().fsStandaloneNotice, 3000);
     return;
   }
 
   if (!isFullscreenSupported()) {
     const isIos = /iPhone|iPad|iPod/i.test(navigator.userAgent || '') ||
       (navigator.platform === 'MacIntel' && (navigator.maxTouchPoints || 0) > 1);
-    showFsNotice(
-      isIos
-        ? 'iPhoneでは共有メニューの「ホーム画面に追加」から全画面で起動できます（通常表示のままプレイ可能です）。'
-        : 'このブラウザーは全画面表示に非対応です（通常表示のままプレイできます）。',
-      4600,
-    );
+    const copy = sys();
+    showFsNotice(isIos ? copy.fsIosUnsupported : copy.fsUnsupported, 4600);
     return;
   }
 
@@ -223,7 +223,7 @@ async function toggleFullscreen() {
       root.webkitRequestFullscreen();
     }
   } catch {
-    showFsNotice('全画面表示に切り替えられませんでした（通常表示のままプレイできます）。', 3800);
+    showFsNotice(sys().fsFailed, 3800);
   } finally {
     syncFullscreenUi();
     scheduleResizeBurst();
@@ -249,11 +249,11 @@ function bindFullscreenControls() {
   document.addEventListener('webkitfullscreenchange', onFsChange);
   document.addEventListener('fullscreenerror', () => {
     syncFullscreenUi();
-    showFsNotice('全画面表示に切り替えられませんでした（通常表示のままプレイできます）。', 3800);
+    showFsNotice(sys().fsFailed, 3800);
   });
   document.addEventListener('webkitfullscreenerror', () => {
     syncFullscreenUi();
-    showFsNotice('全画面表示に切り替えられませんでした（通常表示のままプレイできます）。', 3800);
+    showFsNotice(sys().fsFailed, 3800);
   });
   syncFullscreenUi();
 }
@@ -275,7 +275,7 @@ function bindSettingsControls() {
     if (bgmInput) bgmInput.value = String(Math.round(settings.bgmVolume * 100));
     if (sfxInput) sfxInput.value = String(Math.round(settings.sfxVolume * 100));
     if (shakeBtn) {
-      shakeBtn.textContent = settings.shake ? '揺れON' : '揺れOFF';
+      shakeBtn.textContent = settings.shake ? sys().shakeOn : sys().shakeOff;
       shakeBtn.dataset.off = String(!settings.shake);
     }
   };
@@ -360,6 +360,115 @@ function bindSettingsControls() {
   });
 }
 
+function applyLanguageUi() {
+  const lang = getLang();
+  const copy = sys(lang);
+  document.documentElement.lang = lang;
+  document.documentElement.dataset.lang = lang;
+  document.title = copy.docTitle;
+
+  const setText = (id, text) => {
+    const el = $(id);
+    if (el) el.textContent = text;
+  };
+  const setAttr = (id, attr, val) => {
+    const el = $(id);
+    if (el) el.setAttribute(attr, val);
+  };
+
+  setAttr('game', 'aria-label', copy.gameAria);
+  setAttr('world', 'aria-label', copy.canvasAria);
+  const audioBar = document.querySelector('.audio-bar');
+  if (audioBar) audioBar.setAttribute('aria-label', copy.settingsAria);
+  setAttr('stage-select', 'aria-label', copy.stageSelectAria);
+  setAttr('lang-switcher', 'aria-label', copy.langSwitchAria);
+
+  setAttr('toggle-pause', 'title', copy.pauseTitleAttr);
+  setText('btn-title', copy.btnTitle);
+  setAttr('btn-title', 'title', copy.btnTitleAttr);
+  setText('action-title', ui.back);
+  setAttr('toggle-mute', 'title', copy.muteTitleAttr);
+  setAttr('vol-bgm', 'aria-label', copy.bgmTitleAttr);
+  const bgmWrap = $('vol-bgm')?.closest('.vol-wrap');
+  if (bgmWrap) bgmWrap.setAttribute('title', copy.bgmTitleAttr);
+  setAttr('vol-sfx', 'aria-label', copy.sfxTitleAttr);
+  const sfxWrap = $('vol-sfx')?.closest('.vol-wrap');
+  if (sfxWrap) sfxWrap.setAttribute('title', copy.sfxTitleAttr);
+  const shakeBtn = $('toggle-shake');
+  if (shakeBtn) {
+    shakeBtn.textContent = settings.shake ? copy.shakeOn : copy.shakeOff;
+    shakeBtn.title = copy.shakeTitleAttr;
+  }
+
+  setText('progress-label', copy.progressLabel);
+  setText('remaining-label', copy.remainingLabel);
+  setAttr('jump', 'aria-label', copy.jumpAria);
+  const controlEl = $('control');
+  if (controlEl) controlEl.innerHTML = copy.controlHtml;
+  setText('objective', copy.objective);
+
+  const installBtn = $('btn-install-pwa');
+  if (installBtn) {
+    installBtn.title = copy.installAppAttr;
+    const lbl = installBtn.querySelector('.fs-label');
+    if (lbl) lbl.textContent = copy.installAppLabel;
+  }
+  setText('pwa-modal-title', copy.iosModalTitle);
+  setText('pwa-modal-lead', copy.iosModalLead);
+  const s1 = $('pwa-step-1'); if (s1) s1.innerHTML = copy.iosStep1;
+  const s2 = $('pwa-step-2'); if (s2) s2.innerHTML = copy.iosStep2;
+  const s3 = $('pwa-step-3'); if (s3) s3.innerHTML = copy.iosStep3;
+  setText('pwa-install-close', copy.iosModalClose);
+
+  setText('pwa-update-text', copy.pwaUpdateText);
+  const updateNowBtn = $('pwa-update-now');
+  if (updateNowBtn && !updateNowBtn.disabled) updateNowBtn.textContent = copy.pwaUpdateNow;
+  setText('pwa-update-later', copy.pwaUpdateLater);
+  setText('offline-badge', copy.offlineBadge);
+
+  const orientEl = $('orientation-hint-text');
+  if (orientEl) {
+    orientEl.textContent = isMobilePwaMode() ? copy.orientPwaPortrait : copy.orientRecommended;
+  }
+
+  for (const btn of document.querySelectorAll('.lang-btn')) {
+    const active = btn.dataset.langChoice === lang;
+    btn.setAttribute('aria-pressed', String(active));
+    btn.dataset.active = String(active);
+  }
+  syncFullscreenUi();
+}
+
+function bindLanguageControls() {
+  for (const btn of document.querySelectorAll('.lang-btn')) {
+    btn.addEventListener('click', e => {
+      e.stopPropagation();
+      btn.blur();
+      const choice = btn.dataset.langChoice;
+      if (!choice || choice === getLang()) return;
+      try {
+        audio.unlock();
+        audio.play('ui_click');
+      } catch {
+        // Never block language switching
+      }
+      setLang(choice);
+    });
+  }
+  onLangChange(() => {
+    applyLanguageUi();
+    if (scene === 'title') title();
+    else if (scene === 'intro') intro();
+    else if (scene === 'paused') {
+      panel('paused', ui.stage(index), ui.pauseTitle, ui.pauseStory, ui.resumePlay);
+      $('hud').hidden = false;
+      $('toggle-pause').hidden = false;
+      if ($('btn-title')) $('btn-title').hidden = false;
+    }
+  });
+  applyLanguageUi();
+}
+
 function renderStageSelect() {
   const wrap = $('stage-select');
   if (scene !== 'title') {
@@ -381,7 +490,8 @@ function renderStageSelect() {
     btn.dataset.locked = String(!unlocked);
     btn.disabled = !unlocked;
     btn.textContent = i === 7 ? 'FINAL' : `ST${i + 1}`;
-    btn.title = unlocked ? STAGES[i].name : `${STAGES[i].name}（未解放）`;
+    const stName = tStageName(STAGES[i]);
+    btn.title = unlocked ? stName : sys().stageLocked(stName);
     if (unlocked) {
       btn.addEventListener('click', e => {
         e.stopPropagation();
@@ -401,7 +511,7 @@ function renderStageSelect() {
 function syncTitleLogo(mode) {
   const logoEl = $('title-logo');
   const headingEl = $('heading');
-  const logoAsset = mode === 'title' ? normalizeEntry(assets.ui?.logo) : null;
+  const logoAsset = mode === 'title' && getLang() !== 'en' ? normalizeEntry(assets.ui?.logo) : null;
   if (logoEl && logoAsset) {
     try {
       logoEl.onerror = () => {
@@ -507,8 +617,9 @@ function panel(mode, eyebrow, heading, story, action, extra = null) {
     quoteEl.textContent = extra?.quote || '';
     quoteEl.hidden = !extra?.quote;
   }
-  setPanelCallout($('panel-controls'), '基本操作', extra?.controls);
-  setPanelCallout($('panel-hint'), '攻略ヒント', extra?.hint);
+  const copy = sys();
+  setPanelCallout($('panel-controls'), copy.calloutControls, extra?.controls);
+  setPanelCallout($('panel-hint'), copy.calloutHint, extra?.hint);
   const finaleEl = $('panel-finale');
   if (finaleEl) {
     finaleEl.textContent = extra?.finale || '';
@@ -569,7 +680,7 @@ function title() {
   camOffset = 0;
   $('header-status').textContent = ui.genre;
   const complete = progress.cleared.length === STAGES.length;
-  const resumeLine = index > 0 ? '\n' + ui.resumeAt(index, STAGES[index].name) : '';
+  const resumeLine = index > 0 ? '\n' + ui.resumeAt(index, tStageName(STAGES[index])) : '';
   const summary = progress.cleared.length ? '\n' + ui.progress(progress.cleared.length, STAGES.length) : '';
   const buttonText = index > 0 ? ui.resume : complete ? ui.replay : ui.start;
   panel('title', '', ui.title, TITLE_COPY.sub + resumeLine + summary, buttonText, {
@@ -585,18 +696,20 @@ function intro() {
   run = start(stage);
   vfx.clear();
   camOffset = 0;
-  $('header-status').textContent = ui.loot(stage.loot);
+  const stName = tStageName(stage);
+  const stLoot = tLootName(stage);
+  $('header-status').textContent = ui.loot(stLoot);
   const stStory = getStageStory(stage.theme);
   const storyText = stStory?.story || stage.intro;
   const stageRole = stStory?.isOpening ? 'opening' : stStory?.isFinal ? 'final' : null;
   panel(
     'intro',
     ui.stage(index) + ' / ' + ui.tally(stage.actors.length, stage.totalHp),
-    stage.name,
+    stName,
     storyText,
     ui.run,
     {
-      meta: ui.loot(stage.loot),
+      meta: ui.loot(stLoot),
       quote: stStory?.quote,
       controls: stStory?.controls,
       hint: stStory?.hint,
@@ -644,9 +757,11 @@ function play() {
   if ($('btn-title')) $('btn-title').hidden = false;
   syncFullscreenButtonsVisibility();
   pwaController?.onSceneChange();
+  const stName = tStageName(stage);
+  const stLoot = tLootName(stage);
   $('stage-index').textContent = ui.stage(index);
-  $('stage-name').textContent = stage.name;
-  $('header-status').textContent = ui.loot(stage.loot);
+  $('stage-name').textContent = stName;
+  $('header-status').textContent = ui.loot(stLoot);
 
   // Brief non-blocking stage opening banner on first run of each stage (skipped on instant retry!)
   if (!introducedStages.has(index)) {
@@ -655,8 +770,8 @@ function play() {
       type: 'stageBanner',
       x: run.hero.x,
       y: 0,
-      title: `${ui.stage(index)} · ${stage.name}`,
-      sub: index === 0 || index === 7 ? ui.grimCatchphrase : ui.loot(stage.loot),
+      title: `${ui.stage(index)} · ${stName}`,
+      sub: index === 0 || index === 7 ? ui.grimCatchphrase : ui.loot(stLoot),
       at: now,
     });
   }
@@ -794,7 +909,7 @@ function finish() {
       clearStory,
       nextLabel,
       {
-        meta: `${ui.loot(stage.loot)}　｜　${ui.relicProgress(collected, total)}`,
+        meta: `${ui.loot(tLootName(stage))}  |  ${ui.relicProgress(collected, total)}`,
       },
     );
   }
@@ -1255,7 +1370,8 @@ function resize() {
     hintEl.dataset.pwaPortrait = String(mobilePwa && isPortrait);
     const hintTextEl = $('orientation-hint-text');
     if (hintTextEl) {
-      hintTextEl.textContent = mobilePwa ? '端末を横向きにしてください' : '横画面でのプレイを推奨します';
+      const copy = sys();
+      hintTextEl.textContent = mobilePwa ? copy.orientPwaPortrait : copy.orientRecommended;
     }
   }
 
@@ -1273,6 +1389,7 @@ function resize() {
 resize();
 bindSettingsControls();
 bindFullscreenControls();
+bindLanguageControls();
 pwaController = initPwa({
   getScene: () => scene,
   onEnvironmentChange: () => {

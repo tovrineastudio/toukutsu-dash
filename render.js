@@ -1,5 +1,6 @@
 import { PHYSICS } from './stages.js?v=20261210-1';
 import { trapState, spawnerTelegraph, groundAt, seesawHeightAt, geyserState, dominoBox } from './engine.js?v=20261210-1';
+import { sys, tTrapLabel } from './i18n.js?v=20261210-1';
 import {
   assets,
   VISUAL_SCALE,
@@ -2318,7 +2319,8 @@ function course(ctx, stage, run, camera, tick, time, retryHints = null) {
       const oppBlocksSwitchHint = activeOpps.some(o => o.kind === 'baitProjectile' || o.kind === 'baitTrap');
       const pulse = 0.58 + 0.42 * Math.sin(time * 12);
       let shownRetry = 0;
-      const hintCopy = k => (k === 'overhead' ? '前回素通り・通過後に跳ぶ' : k === 'switch' ? '前回未作動・跳ばずに踏む' : '前回素通り・早跳び狙い');
+      const copy = sys();
+      const hintCopy = k => (k === 'overhead' ? copy.canvasRetryOverhead : k === 'switch' ? copy.canvasRetrySwitch : copy.canvasRetryGround);
       const drawRetryBadge = (wx, wy, hint) => {
         if (shownRetry >= 1) return;
         if (hint.hintKind === 'switch' ? oppBlocksSwitchHint : oppBlocksJumpHint) return;
@@ -2410,7 +2412,7 @@ function course(ctx, stage, run, camera, tick, time, retryHints = null) {
     box(ctx, gold, gx, F - 139, 3, 139);
     ctx.fillStyle = '#ffdda2';
     ctx.font = 'bold 15px system-ui';
-    ctx.fillText('出口', gx + 10, F - 91);
+    ctx.fillText(sys().canvasExit, gx + 10, F - 91);
   }
 }
 
@@ -2444,9 +2446,10 @@ function drawOpportunities(ctx, run, camera, time, occupiedLabels = null) {
         ctx.textAlign = 'center';
         ctx.lineWidth = 4;
         ctx.strokeStyle = '#1b0d14';
-        ctx.strokeText('まだ跳ぶな…', heroX, ly);
+        const waitTxt = sys().canvasWaitOverhead;
+        ctx.strokeText(waitTxt, heroX, ly);
         ctx.fillStyle = '#ffd080';
-        ctx.fillText('まだ跳ぶな…', heroX, ly);
+        ctx.fillText(waitTxt, heroX, ly);
         occupiedLabels?.push({ x: heroX, y: ly, hw: 58, hh: 13 });
       }
       ctx.restore();
@@ -2508,9 +2511,10 @@ function drawOpportunities(ctx, run, camera, time, occupiedLabels = null) {
         ctx.textAlign = 'center';
         ctx.lineWidth = 4;
         ctx.strokeStyle = '#140c1f';
-        ctx.strokeText(`×${group.length} 同時`, midX, topY - 10);
+        const multiTxt = sys().canvasMultiTag(group.length);
+        ctx.strokeText(multiTxt, midX, topY - 10);
         ctx.fillStyle = anyFinish ? '#ffec94' : '#a8f4ff';
-        ctx.fillText(`×${group.length} 同時`, midX, topY - 10);
+        ctx.fillText(multiTxt, midX, topY - 10);
       } else {
         ctx.strokeStyle = lineCol;
         ctx.lineWidth = isFinish ? 2.6 : 2.1;
@@ -2544,9 +2548,10 @@ function drawOpportunities(ctx, run, camera, time, occupiedLabels = null) {
         ctx.strokeStyle = '#100c1e';
         const cueX = Math.max(68, Math.min(W - 68, (sx + tx) / 2));
         const cueY = Math.max(58, Math.min(sy, ty) - 34);
-        ctx.strokeText('今だ！跳べ！', cueX, cueY);
+        const cueTxt = sys().canvasJumpNow;
+        ctx.strokeText(cueTxt, cueX, cueY);
         ctx.fillStyle = anyFinish ? '#ffec94' : '#9ef6ff';
-        ctx.fillText('今だ！跳べ！', cueX, cueY);
+        ctx.fillText(cueTxt, cueX, cueY);
         occupiedLabels?.push({ x: cueX, y: cueY, hw: 60, hh: 14 });
       }
     } else if (opp.kind === 'switchReady') {
@@ -2559,9 +2564,10 @@ function drawOpportunities(ctx, run, camera, time, occupiedLabels = null) {
         ctx.textAlign = 'center';
         ctx.lineWidth = 4;
         ctx.strokeStyle = '#140c1f';
-        ctx.strokeText('跳ばずに踏め！', sx, swLabelY);
+        const swTxt = sys().canvasStepSwitch;
+        ctx.strokeText(swTxt, sx, swLabelY);
         ctx.fillStyle = '#7dffea';
-        ctx.fillText('跳ばずに踏め！', sx, swLabelY);
+        ctx.fillText(swTxt, sx, swLabelY);
         occupiedLabels?.push({ x: sx, y: swLabelY, hw: 64, hh: 15 });
       }
     }
@@ -3007,11 +3013,12 @@ function drawEffects(ctx, camera, now, effects, frontDangerUrgent = false, occup
       }
       // Concise verified causal callout (strictly suppressed when front danger requires focus)
       if (!urgent) {
+        const copy = sys();
         const msg = e.causalSource === 'syncAirJump'
-          ? '同調ジャンプで撃破！'
+          ? copy.canvasKillSync
           : e.causalSource === 'switchChain'
-            ? 'スイッチ連鎖で撃破！'
-            : '避けた罠で撃破！';
+            ? copy.canvasKillSwitch
+            : copy.canvasKillBait;
         const lx = Math.max(96, Math.min(W - 96, (px + tx) * 0.5));
         const ly = firstKillYMap.get(e) ?? Math.max(66, Math.min(py, ty) - 38 - p * 18);
         ctx.font = '900 15px system-ui, "Hiragino Sans", "Yu Gothic", sans-serif';
@@ -3120,9 +3127,10 @@ function drawEffects(ctx, camera, now, effects, frontDangerUrgent = false, occup
       ctx.textBaseline = 'middle';
       ctx.lineWidth = urgent ? 5 : 6;
       ctx.strokeStyle = '#1b0f22';
-      ctx.strokeText(e.text || '死者全滅！出口へ走れ！', bx, by);
+      const clearTxt = e.text || sys().canvasAllDefeatedFallback;
+      ctx.strokeText(clearTxt, bx, by);
       ctx.fillStyle = '#ffec99';
-      ctx.fillText(e.text || '死者全滅！出口へ走れ！', bx, by);
+      ctx.fillText(clearTxt, bx, by);
       // Causal subtitle so players immediately know WHICH trap delivered the final blow!
       if (e.subText) {
         ctx.font = urgent
@@ -3160,9 +3168,10 @@ function drawEffects(ctx, camera, now, effects, frontDangerUrgent = false, occup
         ctx.textBaseline = 'middle';
         ctx.lineWidth = 4.5;
         ctx.strokeStyle = '#1c0f22';
-        ctx.strokeText(e.text || '連鎖発動!', cx, placedCy);
+        const chainTxt = e.text || sys().canvasChainFallback;
+        ctx.strokeText(chainTxt, cx, placedCy);
         ctx.fillStyle = '#fff099';
-        ctx.fillText(e.text || '連鎖発動!', cx, placedCy);
+        ctx.fillText(chainTxt, cx, placedCy);
       }
       ctx.restore();
       continue;
@@ -3200,9 +3209,10 @@ function drawEffects(ctx, camera, now, effects, frontDangerUrgent = false, occup
       ctx.textBaseline = 'middle';
       ctx.lineWidth = 5;
       ctx.strokeStyle = '#1b0d1f';
-      ctx.strokeText(e.text || 'あと1体！仕留めろ！', bx, by);
+      const lastTxt = e.text || sys().canvasLastOneFallback;
+      ctx.strokeText(lastTxt, bx, by);
       ctx.fillStyle = '#ffe588';
-      ctx.fillText(e.text || 'あと1体！仕留めろ！', bx, by);
+      ctx.fillText(lastTxt, bx, by);
       ctx.restore();
       continue;
     }
@@ -3264,7 +3274,8 @@ function drawEffects(ctx, camera, now, effects, frontDangerUrgent = false, occup
         ctx.stroke();
       }
       if (!e.suppressLabel) {
-        const hitText = e.fatal && e.label ? `${e.label}で撃破！` : e.label ? `-1 ${e.label}` : '-1';
+        const tLabel = tTrapLabel(e.label);
+        const hitText = e.fatal && tLabel ? sys().canvasHitFatal(tLabel) : tLabel ? sys().canvasHitDamage(tLabel) : '-1';
         const labelX = Math.max(66, Math.min(W - 66, px));
         const baseLy = topY - 12 - age * (e.fatal ? 22 : 28);
         const placedLy = claimLabel(labelX, baseLy, 74, 14, true);

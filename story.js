@@ -1,13 +1,15 @@
 // =============================================================================
-// 盗掘ダッシュ！ Ver.10.0 — GAME JAM EDITION
+// 盗掘ダッシュ！ / PROJECT GRIM Ver.10.0 — GAME JAM EDITION
 // Official lore, character profile, Curse of Synchrony, 7 Sealed Relics,
-// per-stage intro/clear story text, and ending script.
+// per-stage intro/clear story text (JP & EN), and ending script.
 // Single source of truth for narrative text (stage order, theme keys, actors,
 // HP, and loot names remain strictly owned by stages.js).
 // =============================================================================
+import { getLang } from './i18n.js?v=20261210-1';
 
 export const WORLD = {
   title: '盗掘ダッシュ！',
+  englishTitle: 'Tomb Dash!',
   concept:
     '欲深い墓荒らしが世界各地の古代墳墓から伝説の財宝を盗み出し、怒り狂う死者たちに追われながら、古代の呪いと危険なトラップを逆手に取って逃げ切るハイスピードなワンボタン・カートゥーンアクション。',
   protagonist: {
@@ -39,10 +41,29 @@ export const WORLD = {
     '八体の死者を全員撃退して出口へ到達すると防衛機構は停止し、同調の呪いは解除される。グリムは莫大な財宝を手に入れるが、財宝の山には別の呪われた頭蓋骨が紛れ込んでいた。',
 };
 
-export const TITLE_COPY = {
-  main: '跳べば、死者も跳ぶ。',
-  sub: '避けた罠に、敵だけを誘い込め。七つの伝説の財宝を奪い、怒り狂う死者たちを罠へ落として逃げ切れ！',
+const TITLE_COPY_LOCALES = {
+  ja: {
+    main: '跳べば、死者も跳ぶ。',
+    sub: '避けた罠に、敵だけを誘い込め。七つの伝説の財宝を奪い、怒り狂う死者たちを罠へ落として逃げ切れ！',
+  },
+  en: {
+    main: 'You Jump. The Dead Jump.',
+    sub: 'Dodge the traps. Make the dead fall for them. Snatch seven legendary relics and lure the furious dead straight into doom!',
+  },
 };
+
+export const TITLE_COPY = {
+  get main() {
+    return (TITLE_COPY_LOCALES[getLang()] || TITLE_COPY_LOCALES.ja).main;
+  },
+  get sub() {
+    return (TITLE_COPY_LOCALES[getLang()] || TITLE_COPY_LOCALES.ja).sub;
+  },
+};
+
+export function getTitleCopy(lang = getLang()) {
+  return TITLE_COPY_LOCALES[lang] || TITLE_COPY_LOCALES.ja;
+}
 
 export const SEAL_RELIC_TOTAL = 7;
 
@@ -150,19 +171,129 @@ export const STAGE_STORIES = {
   },
 };
 
-export const ENDING_STORY = {
-  eyebrow: '全8ステージクリア',
-  heading: '懲りない墓荒らし',
-  epilogue:
-    'ついに呪いを解き、莫大な財宝を手に入れたグリム。これで一生、働かずに暮らせる！ しかし、財宝の中には別の呪いが眠っていた……。',
-  quote: '「次もきっと、楽な仕事だ！」',
-  finale: 'THE END...?',
-  credit: 'Developed by Tovrinea Studio',
-  action: 'タイトルへ',
+export const STAGE_STORIES_EN = {
+  tomb: {
+    story:
+      'Chasing seven legendary relics, greedy tomb raider Grim Buckley breaks into an ancient crypt. The moment he grabs the Golden Scarab, the dead rise — and a bizarre curse links every jump they make to his!',
+    quote: '"Easy money this time! …What the heck?!"',
+    controls:
+      'Press SPACE, Click, or Tap to jump. Every time you jump, the dead jump too — dodge the traps, lure them in, and knock them all out before the exit!',
+    hint:
+      'Let high arrows pass before jumping to tag pursuers behind you. Floor switches and boulder dominoes work wonders, too. Hearts above the dead show their HP.',
+    clearStory:
+      'Grim turned the curse right back on the dead and escaped! With the Golden Scarab bagged, he is already eyeing the next heist.',
+  },
+  jungle: {
+    story:
+      '"With this curse on my side, nothing can stop me!" Feeling invincible, Grim waltzes into a jungle temple and snatches the Jade Idol — waking the guardians and one very hungry giant plant!',
+    quote: '"Nobody told me the plants hold grudges!"',
+    controls: null,
+    hint: 'Use quicksand, stone pillar switches, and high poison arrows to break up the pursuing pack.',
+    clearStory:
+      'The Jade Idol is in the bag! Grim is starting to believe he really is a genius tomb raider.',
+  },
+  crypt: {
+    story:
+      'Deep beneath an old castle, Grim spots the Golden Grail! The second he pulls it loose, heavy armored knights — and a headless knight carrying his own skull — march to life.',
+    quote: '"You don’t even have a head — how are you still chasing me?!"',
+    controls: null,
+    hint: 'Use floor switches, swinging hammers, crumbling floors, and high battle axes to wear down the tough knights.',
+    clearStory:
+      'Grim shook off the knights and pocketed the Grail. That loot sack is getting seriously heavy.',
+  },
+  wreck: {
+    story:
+      'Inside a sunken wreck, Grim finds a gleaming Golden Crown. He tries it on for just one smug second — and the Skeleton Captain rises, ordering an all-out cannon barrage!',
+    quote: '"Hey, I was only trying it on!"',
+    controls: null,
+    hint: 'Turn cannonballs, chain-reacting powder kegs, and seesaw decks against the pirate crew.',
+    clearStory:
+      'Another Golden Crown stuffed in the sack. At this point, nothing can cure Grim’s greed.',
+  },
+  palace: {
+    story:
+      'Sneaking into a lavish underground palace, Grim swipes the Emperor’s Jade Seal. Instantly, not just the warlord and jiangshi wake up — the furious Emperor himself joins the chase!',
+    quote: '"Your Majesty! Can we talk about this on the run?!"',
+    controls: null,
+    hint: 'Use returning boomerangs, trap switches, falling statues, and late high flying spears.',
+    clearStory:
+      'Grim outran imperial wrath and made off with the Jade Seal. The secret vault is nearly within reach.',
+  },
+  ice: {
+    story:
+      'In a frozen tomb, Grim pries a massive Blue Gem off an icy altar. A howling blizzard erupts, and an undead Viking warband charges straight after him!',
+    quote: '"I’m freezing! I’m terrified! Still not giving it back!"',
+    controls: null,
+    hint: 'Use slippery ice, gale winds, falling icicles, floor switches, springs, and giant snowball dominoes.',
+    clearStory:
+      'Shivering head to toe, Grim escaped with the Blue Gem. According to his map, the final relic lies… in the Underworld.',
+  },
+  lava: {
+    story:
+      'For the seventh and final relic, Grim actually descends into the Underworld. The instant he grabs the Obsidian Relic, the cavern erupts and the Underworld King storms after him!',
+    quote: '"If it means never working again, I’ll rob the Underworld too!"',
+    controls: null,
+    hint: 'Use geysers, spinning fire bars, lava waves, giant skeletal hands, and the late fireball barrage.',
+    clearStory:
+      'All seven relics gathered! Purple light flares across the map, revealing the hidden Grand Vault — while the ancient curse pulses ominously inside Grim’s sack.',
+    clearStoryPartial:
+      'Grim escaped with the Obsidian Relic! Inside his loot sack, however, the ancient curse pulses ominously.',
+    nextAction: 'TO THE GRAND VAULT',
+  },
+  vault: {
+    story:
+      'The seven relics unlock the secret Grand Vault! Immediately, its final defenses trigger, summoning back eight furious guardians from Grim’s past heists. This time, they aren’t letting him — or the loot — get away!',
+    quote: '"Easy money this time! …Oh, not you guys again!"',
+    controls: null,
+    hint: 'Master every trap in the vault! Defeat all 8 pursuers and escape to the exit with the grand hoard!',
+    clearStory: null,
+  },
 };
 
-export function getStageStory(theme) {
-  return STAGE_STORIES[theme] || null;
+const ENDING_STORIES = {
+  ja: {
+    eyebrow: '全8ステージクリア',
+    heading: '懲りない墓荒らし',
+    epilogue:
+      'ついに呪いを解き、莫大な財宝を手に入れたグリム。これで一生、働かずに暮らせる！ しかし、財宝の中には別の呪いが眠っていた……。',
+    quote: '「次もきっと、楽な仕事だ！」',
+    finale: 'THE END...?',
+    credit: 'Developed by Tovrinea Studio',
+    action: 'タイトルへ',
+  },
+  en: {
+    eyebrow: 'ALL 8 STAGES CLEARED',
+    heading: 'The Tomb Raider Who Never Learns',
+    epilogue:
+      'At last, the curse is broken and Grim has a mountain of treasure — enough to never work another day! Too bad another cursed skull is already hiding inside his loot…',
+    quote: '"Next time, it\'ll be easy money!"',
+    finale: 'THE END...?',
+    credit: 'Developed by Tovrinea Studio',
+    action: 'BACK TO TITLE',
+  },
+};
+
+export const ENDING_STORY = {
+  get eyebrow() { return getEndingStory().eyebrow; },
+  get heading() { return getEndingStory().heading; },
+  get epilogue() { return getEndingStory().epilogue; },
+  get quote() { return getEndingStory().quote; },
+  get finale() { return getEndingStory().finale; },
+  get credit() { return getEndingStory().credit; },
+  get action() { return getEndingStory().action; },
+};
+
+export function getEndingStory(lang = getLang()) {
+  return ENDING_STORIES[lang] || ENDING_STORIES.ja;
+}
+
+export function getStageStory(theme, lang = getLang()) {
+  const base = STAGE_STORIES[theme];
+  if (!base) return null;
+  if (lang === 'en' && STAGE_STORIES_EN[theme]) {
+    return { ...base, ...STAGE_STORIES_EN[theme] };
+  }
+  return base;
 }
 
 /**

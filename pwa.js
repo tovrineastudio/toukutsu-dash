@@ -1,6 +1,7 @@
 // 盗掘ダッシュ！ — PWA Install, Auto-Update, Offline & Mobile Standalone Controller
 // Maintains full compatibility with GitHub Pages subpath hosting, standard browser play,
 // desktop/browser Fullscreen API, and iPhone/Android PWA standalone launches.
+import { sys } from './i18n.js?v=20261210-1';
 
 export function isPwaMode() {
   try {
@@ -134,7 +135,7 @@ export function initPwa({
         const choice = await promptEvent.userChoice;
         if (choice?.outcome === 'accepted') {
           installed = true;
-          onNotice?.('ホーム画面へのインストールを開始しました。', 3200);
+          onNotice?.(sys().installStarted, 3200);
         }
       } catch {
         // User dismissed or browser blocked prompt; browser play remains unaffected.
@@ -156,7 +157,7 @@ export function initPwa({
     }
     if (updateNowBtn) {
       updateNowBtn.disabled = true;
-      updateNowBtn.textContent = '更新中…';
+      updateNowBtn.textContent = sys().pwaUpdating;
     }
     try {
       waitingWorker.postMessage({ type: 'SKIP_WAITING' });
@@ -310,7 +311,7 @@ export function initPwa({
     deferredPrompt = null;
     closeIosGuide();
     syncRuntimeFlags();
-    onNotice?.('盗掘ダッシュ！ をインストールしました！', 3400);
+    onNotice?.(sys().installDone, 3400);
   });
 
   // Display-mode changes (e.g. launching/transitioning into standalone window)
