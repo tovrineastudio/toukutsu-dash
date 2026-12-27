@@ -50,6 +50,10 @@ const TITLE_COPY_LOCALES = {
     main: 'You Jump. The Dead Jump.',
     sub: 'Dodge the traps. Make the dead fall for them. Snatch seven legendary relics and lure the furious dead straight into doom!',
   },
+  es: {
+    main: 'Saltas tú. Saltan los muertos.',
+    sub: 'Esquiva la trampa. Haz que caigan ellos. ¡Roba siete reliquias y huye lanzando a los muertos contra las trampas!',
+  },
 };
 
 export const TITLE_COPY = {
@@ -250,6 +254,85 @@ export const STAGE_STORIES_EN = {
   },
 };
 
+export const STAGE_STORIES_ES = {
+  tomb: {
+    story:
+      'Tras siete reliquias legendarias, el codicioso saqueador Grim Buckley entra en una cripta antigua. Al tomar el Escarabajo de Oro, ¡los muertos despiertan y una maldición une sus saltos a los suyos!',
+    quote: '«¡Esta vez será dinero fácil! …¿Pero qué demonios?!»',
+    controls:
+      'Pulsa SPACE, Clic o Toque para saltar. Los muertos saltan contigo: esquiva las trampas, haz que caigan en ellas y llega a la salida.',
+    hint:
+      'Deja pasar las flechas altas antes de saltar para dar a los de atrás. Usa interruptores y rocas dominó. Los corazones muestran su HP.',
+    clearStory:
+      '¡Grim usó la maldición a su favor y escapó! Con el Escarabajo de Oro en la bolsa, ya piensa en su próximo golpe.',
+  },
+  jungle: {
+    story:
+      '«¡Con esta maldición nadie me para!» Confiado, Grim entra en un templo selvático y roba el Ídolo de Jade… ¡despertando a los guardianes y a una planta carnívora furiosa!',
+    quote: '«¡No me avisaron que hasta las plantas se enojan!»',
+    controls: null,
+    hint: 'Usa arena movediza, pilares con interruptor y flechas venenosas altas para romper su formación.',
+    clearStory:
+      '¡Ídolo de Jade a la bolsa! Grim empieza a creerse un genio del saqueo.',
+  },
+  crypt: {
+    story:
+      'Bajo un viejo castillo, ¡Grim halla el Cáliz Sagrado! En cuanto lo arranca, caballeros acorazados —y un caballero sin cabeza cargando su cráneo— cobran vida.',
+    quote: '«¡Ni siquiera tienes cabeza! ¿Cómo me sigues?!»',
+    controls: null,
+    hint: 'Usa interruptores, martillos, suelos frágiles y hachas altas para derribar a los duros caballeros.',
+    clearStory:
+      'Grim dejó atrás a los caballeros y se quedó el Cáliz. Su saco pesa cada vez más.',
+  },
+  wreck: {
+    story:
+      'En un barco hundido, Grim encuentra una Corona de Oro. Se la prueba un segundo presumiendo… ¡y el Capitán Esqueleto despierta ordenando fuego a discreción!',
+    quote: '«¡Oye, solo me la estaba probando!»',
+    controls: null,
+    hint: 'Usa balas de cañón, barriles de pólvora en cadena y cubiertas balancín contra los piratas.',
+    clearStory:
+      'La Corona de Oro también va al saco. Ya nada puede frenar la codicia de Grim.',
+  },
+  palace: {
+    story:
+      'Colándose en un lujoso palacio subterráneo, Grim roba el Sello Imperial. Al instante despiertan el general, los jiangshi… ¡y hasta el propio Emperador furioso!',
+    quote: '«¡Su Majestad! ¡Hablemos mientras corremos!»',
+    controls: null,
+    hint: 'Aprovecha bumeranes, interruptores de trampa, estatuas que caen y las lanzas altas del final.',
+    clearStory:
+      'Grim escapó de la ira imperial con el Sello de Jade. La bóveda secreta está cada vez más cerca.',
+  },
+  ice: {
+    story:
+      'En una tumba helada, Grim arranca una enorme Gema Azul del altar. Estalla una ventisca brutal y una banda de vikingos no-muertos sale a cazarlo.',
+    quote: '«¡Qué frío! ¡Qué miedo! ¡Pero no la devuelvo!»',
+    controls: null,
+    hint: 'Usa hielo resbaloso, vendavales, carámbanos, interruptores, resortes y bolas de nieve dominó.',
+    clearStory:
+      'Temblando de frío, Grim escapó con la Gema Azul. Según el mapa, la última reliquia está… en el Inframundo.',
+  },
+  lava: {
+    story:
+      'Por la última reliquia, Grim baja al mismísimo Inframundo. Al agarrar la Reliquia de Obsidiana, la caverna tiembla y el Rey del Inframundo carga contra él.',
+    quote: '«¡Si así no vuelvo a trabajar, robo hasta el Infierno!»',
+    controls: null,
+    hint: 'Usa géiseres, barras de fuego, olas de lava, manos esqueléticas y las bolas de fuego finales.',
+    clearStory:
+      '¡Las siete reliquias reunidas! Una luz púrpura revela la Gran Bóveda en el mapa, mientras la maldición late en su saco.',
+    clearStoryPartial:
+      '¡Grim escapó con la Reliquia de Obsidiana! Pero dentro de su saco, la antigua maldición late con inquietud.',
+    nextAction: 'A LA BÓVEDA',
+  },
+  vault: {
+    story:
+      '¡Las siete reliquias abren la Gran Bóveda! De golpe se activa la defensa final y vuelven los ocho guardianes de sus robos pasados. ¡Esta vez no dejarán escapar ni a Grim ni al tesoro!',
+    quote: '«¡Esta vez será dinero fácil! …¡¿Otra vez ustedes?!»',
+    controls: null,
+    hint: '¡Domina todas las trampas! Derrota a los 8 perseguidores y huye a la salida con el gran botín.',
+    clearStory: null,
+  },
+};
+
 const ENDING_STORIES = {
   ja: {
     eyebrow: '全8ステージクリア',
@@ -270,6 +353,16 @@ const ENDING_STORIES = {
     finale: 'THE END...?',
     credit: 'Developed by Tovrinea Studio',
     action: 'BACK TO TITLE',
+  },
+  es: {
+    eyebrow: '8 STAGES COMPLETADOS',
+    heading: 'El Saqueador Incorregible',
+    epilogue:
+      '¡Al fin rompió la maldición y consiguió una montaña de tesoros para no trabajar jamás! Lástima que otra calavera maldita ya se esconda en su botín…',
+    quote: '«¡La próxima será dinero fácil!»',
+    finale: 'THE END...?',
+    credit: 'Developed by Tovrinea Studio',
+    action: 'AL TÍTULO',
   },
 };
 
@@ -292,6 +385,9 @@ export function getStageStory(theme, lang = getLang()) {
   if (!base) return null;
   if (lang === 'en' && STAGE_STORIES_EN[theme]) {
     return { ...base, ...STAGE_STORIES_EN[theme] };
+  }
+  if (lang === 'es' && STAGE_STORIES_ES[theme]) {
+    return { ...base, ...STAGE_STORIES_ES[theme] };
   }
   return base;
 }

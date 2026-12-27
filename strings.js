@@ -1,4 +1,4 @@
-import { getLang, isEn, tActorName, tTrapLabel } from './i18n.js?v=20261210-1';
+import { getLang, isEn, isEs, tActorName, tTrapLabel } from './i18n.js?v=20261210-1';
 
 const UI_LOCALES = {
   ja: {
@@ -57,6 +57,34 @@ const UI_LOCALES = {
     allDefeated: 'ALL DEAD DOWN! RUN FOR THE EXIT!',
     replay: 'PLAY FROM START',
   },
+  es: {
+    title: 'Tomb Dash!',
+    genreLabel: 'Acción de Trampas de Un Botón',
+    hook: 'Esquiva la trampa. Haz que caigan ellos. ¡Roba siete reliquias y huye lanzando a los muertos contra las trampas!',
+    start: 'JUGAR',
+    resume: 'CONTINUAR',
+    run: '¡CORRE!',
+    retry: 'REINTENTAR',
+    retryWait: 'Tomando aire…',
+    next: 'SIGUIENTE',
+    nextVault: 'A LA BÓVEDA',
+    back: 'AL TÍTULO',
+    clear: '¡NIVEL SUPERADO!',
+    failed: '¡ATRAPADO!',
+    ending: 'El Saqueador Incorregible',
+    pauseTitle: 'PAUSA',
+    pauseStory: 'Un respiro. ¿Listo para seguir huyendo?\n(SPACE / Clic / P / ESC para seguir)',
+    resumePlay: 'REANUDAR',
+    grimCatchphrase: '«¡Esta vez será dinero fácil!»',
+    epilogue: '¡Al fin rompió la maldición y consiguió una montaña de tesoros para no trabajar jamás! Lástima que otra calavera maldita ya se esconda en su botín…',
+    tip: 'Los ♥ sobre los muertos muestran su HP. Deja pasar las flechas altas antes de saltar para golpearlos, y pisa interruptores o suelos frágiles.',
+    jump: '¡SALTO SYNC!',
+    airborne: 'En el aire',
+    buffered: '¡Salto listo!',
+    landed: 'Listo para saltar',
+    allDefeated: '¡TODOS CAÍDOS! ¡A LA SALIDA!',
+    replay: 'DESDE EL INICIO',
+  },
 };
 
 const CHAIN_LABELS = {
@@ -85,6 +113,19 @@ const CHAIN_LABELS = {
     'hammer->collapse': 'HAMMER FLOOR SMASH!',
     'seesaw->launch': 'SEESAW LAUNCH!',
     _fallback: 'CHAIN TRIGGERED!',
+  },
+  es: {
+    'switch->domino': '¡CADENA DE BOTÓN!',
+    'switch->collapse': '¡HIELO ROTO!',
+    'switch->spawner': '¡LLUVIA HELADA!',
+    'boulder->domino': '¡DOMINÓ DE ROCA!',
+    'snowball->domino': '¡DOMINÓ DE NIEVE!',
+    'cannonball->explosion': '¡CAÑONAZO BOOM!',
+    'chainBarrel->explosion': '¡EXPLOSIÓN EN CADENA!',
+    'deadTouch->explosion': '¡BARRIL DETONADO!',
+    'hammer->collapse': '¡SUELO DESTROZADO!',
+    'seesaw->launch': '¡CATAPULTA!',
+    _fallback: '¡CADENA!',
   },
 };
 
@@ -183,6 +224,53 @@ const REASONS = {
     barrelBomb: 'Blown up by an exploding keg.',
     remaining: 'Reached the exit — but some of the dead are still standing!',
   },
+  es: {
+    spike: 'Pisó de lleno los pinchos del suelo.',
+    pit: 'Cayó de cabeza en un foso.',
+    deck: 'Se hundió por la cubierta rota.',
+    lava: 'Cayó directo a una grieta de lava.',
+    collapse: 'Se desplomó por el suelo frágil.',
+    roof: 'Se estrelló contra los pinchos del techo.',
+    blade: 'Cortado por una sierra giratoria.',
+    gear: 'Atrapado en un engranaje gigante.',
+    low: 'Tropezó con un obstáculo bajo.',
+    wall: 'No logró saltar el muro.',
+    pulse: 'Ensartado por una lanza del suelo.',
+    press: 'Aplastado por un pilar prensa.',
+    pendulum: 'Golpeado por un péndulo.',
+    hammer: 'Lanzado por los aires por un martillo.',
+    firebar: 'Tostado por una barra de fuego.',
+    chomp: 'Mordido por una planta carnívora.',
+    snake: 'Mordido por una serpiente gigante.',
+    hand: 'Atrapado por una mano esquelética.',
+    mimic: 'Mordido por un cofre mímico.',
+    flame: 'Chamuscado por un pilar de llamas.',
+    lavaWave: 'Arrasado por una ola de lava.',
+    arrow: 'Atravesado por una flecha.',
+    poisonArrow: 'Alcanzado por una flecha venenosa.',
+    spear: 'Ensartado por una lanza voladora.',
+    axe: 'Golpeado por un hacha de guerra.',
+    boomerang: 'Noqueado por un bumerán gigante.',
+    cannonball: 'Volado por una bala de cañón.',
+    fireball: 'Quemado por una bola de fuego.',
+    boulder: 'Atropellado por una roca rodante.',
+    ironBall: 'Aplastado por una bola de hierro.',
+    barrel: 'Arrollado por un barril rodante.',
+    snowball: 'Tragado por una bola de nieve gigante.',
+    skull: 'Golpeado por una calavera saltarina.',
+    lavaBall: 'Impacto directo de una bola de magma.',
+    rock: 'Aplastado por una roca que caía.',
+    icicle: 'Atravesado por un carámbano.',
+    arrowRain: 'Atrapado en una lluvia de flechas.',
+    statue: 'Aplastado por una estatua caída.',
+    ember: 'Quemado por una lluvia de magma.',
+    lightning: 'Frito por un rayo.',
+    ghostSwarm: 'Poseído por un enjambre fantasma.',
+    domino: 'Aplastado por un pilar dominó.',
+    explosion: 'Atrapado en la explosión de un barril.',
+    barrelBomb: 'Volado por un barril explosivo.',
+    remaining: '¡Llegó a la salida, pero aún quedan muertos en pie!',
+  },
 };
 
 const loc = () => UI_LOCALES[getLang()] || UI_LOCALES.ja;
@@ -225,6 +313,7 @@ export const ui = {
   lastOne(name) {
     const label = tActorName(name);
     if (isEn()) return `1 LEFT! FINISH ${label}!`;
+    if (isEs()) return `¡QUEDA 1! ¡REMATA A ${label}!`;
     return `あと1体！ ${label} を仕留めろ！`;
   },
 
@@ -235,21 +324,25 @@ export const ui = {
 
   resumeAt(index, name) {
     if (isEn()) return `Resume at ${ui.stage(index)} · ${name}`;
+    if (isEs()) return `Seguir en ${ui.stage(index)} · ${name}`;
     return '再開地点　' + ui.stage(index) + '・' + name;
   },
 
   progress(cleared, total) {
     if (isEn()) return `Cleared ${cleared} / ${total}`;
+    if (isEs()) return `Completados ${cleared} / ${total}`;
     return 'クリア済み ' + cleared + ' / ' + total;
   },
 
   loot(name) {
     if (isEn()) return `RELIC: ${name}`;
+    if (isEs()) return `RELIQUIA: ${name}`;
     return '財宝　' + name;
   },
 
   relicProgress(collected, total) {
     if (isEn()) return `Relics ${collected}/${total}`;
+    if (isEs()) return `Reliquias ${collected}/${total}`;
     return `伝説の財宝 ${collected}/${total}`;
   },
 
@@ -259,6 +352,7 @@ export const ui = {
 
   totalDefeated(defeated, total) {
     if (isEn()) return `Defeated ${defeated} / ${total}`;
+    if (isEs()) return `Derrotados ${defeated} / ${total}`;
     return `撃退 ${defeated} / ${total}体`;
   },
 
@@ -271,6 +365,13 @@ export const ui = {
       }
       return label ? `${label} KO!` : 'KO!';
     }
+    if (isEs()) {
+      if (count >= 2) {
+        const prefix = count === 2 ? '¡DOBLE KO!!' : count === 3 ? '¡TRIPLE KO!!' : `¡MULTI KO ×${count}!!`;
+        return label ? `${prefix} (${label})` : prefix;
+      }
+      return label ? `¡KO: ${label}!` : '¡KO!';
+    }
     if (count >= 2) return label ? `同時撃退 ${count}体!!（${label}）` : `同時撃退 ${count}体!!`;
     return label ? `${label}で撃破！` : '撃退！';
   },
@@ -281,6 +382,10 @@ export const ui = {
     if (isEn()) {
       if (chainType) return `KO by ${tLabel}! (${ui.chainLabel(chainType)} · ${tActor})`;
       return `KO by ${tLabel}! (${tActor})`;
+    }
+    if (isEs()) {
+      if (chainType) return `¡KO por ${tLabel}! (${ui.chainLabel(chainType)} · ${tActor})`;
+      return `¡KO por ${tLabel}! (${tActor})`;
     }
     if (chainType) return `${tLabel}で撃破！（${ui.chainLabel(chainType)}・${tActor}）`;
     return `${tLabel}で撃破！（${tActor}）`;
@@ -294,6 +399,13 @@ export const ui = {
         ground: 'jump early',
       }[kind] || 'try another angle';
     }
+    if (isEs()) {
+      return {
+        overhead: 'salta tras pasar',
+        switch: 'pisa sin saltar',
+        ground: 'salta antes',
+      }[kind] || 'prueba otro tiempo';
+    }
     return {
       overhead: '通過後に跳ぶ',
       switch: '跳ばずに踏む',
@@ -303,11 +415,13 @@ export const ui = {
 
   damageCombo(count) {
     if (isEn()) return count >= 2 ? `${count}x HIT COMBO!` : '1 HIT!';
+    if (isEs()) return count >= 2 ? `¡COMBO ×${count}!` : '¡1 GOLPE!';
     return count >= 2 ? `${count}連続 HIT!` : '1 HIT!';
   },
 
   tally(count, totalHp) {
     if (isEn()) return `${count} ${count === 1 ? 'Pursuer' : 'Pursuers'} / ${totalHp} Total HP`;
+    if (isEs()) return `${count} ${count === 1 ? 'Perseguidor' : 'Perseguidores'} / ${totalHp} HP`;
     return `追跡者 ${count} 体 / 合計HP ${totalHp}`;
   },
 
@@ -361,6 +475,60 @@ export const ui = {
         if (summary.unpressedSwitches > 0) {
           const n = summary.unpressedSwitches;
           lines.push(`Jumped over ${n} floor ${n === 1 ? 'switch' : 'switches'} (stay grounded to press)`);
+        }
+      }
+      return lines.join('\n');
+    }
+
+    if (isEs()) {
+      const lines = [REASONS.es[summary.cause] || 'Cayó en una trampa.'];
+      const remList = summary.survivors
+        .slice(0, 3)
+        .map(s => `${tActorName(s.name)} (♥${s.hp}/${s.maxHp})`)
+        .join(', ');
+      const moreCount = summary.survivors.length - 3;
+      const more = moreCount > 0 ? ` +${moreCount} más` : '';
+
+      if (summary.cause === 'remaining') {
+        lines.push(`En pie: ${remList}${more} (HP ${summary.remainingHp}/${summary.totalHp})`);
+        if (summary.hitCount > 0) {
+          const hitLocs = summary.recentHits.map(h => `${h.pct}% ${tTrapLabel(h.label)}`).join(' / ');
+          lines.push(`Golpes: ${summary.hitCount} (Últimos: ${hitLocs})`);
+        } else {
+          lines.push('Golpes: 0 (¡Solo esquivar no detiene a los muertos!)');
+        }
+        const passed = [];
+        for (const s of summary.survivors) {
+          for (const t of s.passedTraps) {
+            const action =
+              t.hintKind === 'overhead'
+                ? ' (salta tras pasar)'
+                : t.hintKind === 'ground'
+                  ? ' (salta antes)'
+                  : '';
+            const text = `${t.pct}% ${tTrapLabel(t.label)}${action}`;
+            if (!passed.includes(text)) passed.push(text);
+          }
+        }
+        if (passed.length) {
+          lines.push(`Trampas falladas: ${passed.slice(-2).join(' / ')}`);
+        }
+        if (summary.unpressedSwitches > 0) {
+          const n = summary.unpressedSwitches;
+          lines.push(`${n} ${n === 1 ? 'interruptor sin pisar' : 'interruptores sin pisar'} (písalo para activar una cadena atrás)`);
+        }
+      } else {
+        const rem = summary.remainingCount;
+        lines.push(`Avance ${summary.progressPct}% / ${rem} ${rem === 1 ? 'muerto' : 'muertos'} (HP ${summary.remainingHp}/${summary.totalHp})`);
+        if (summary.hitCount > 0) {
+          const lastHit = summary.recentHits[summary.recentHits.length - 1];
+          lines.push(`Golpes: ${summary.hitCount} (Último: ${lastHit.pct}% ${tTrapLabel(lastHit.label)})`);
+        } else if (summary.progressPct >= 20) {
+          lines.push('Golpes: 0 (¡Usa interruptores, saltos tempranos o trampas altas!)');
+        }
+        if (summary.unpressedSwitches > 0) {
+          const n = summary.unpressedSwitches;
+          lines.push(`Saltaste ${n} ${n === 1 ? 'interruptor' : 'interruptores'} (corre por el suelo para pisarlo)`);
         }
       }
       return lines.join('\n');

@@ -511,7 +511,7 @@ function renderStageSelect() {
 function syncTitleLogo(mode) {
   const logoEl = $('title-logo');
   const headingEl = $('heading');
-  const logoAsset = mode === 'title' && getLang() !== 'en' ? normalizeEntry(assets.ui?.logo) : null;
+  const logoAsset = mode === 'title' && getLang() === 'ja' ? normalizeEntry(assets.ui?.logo) : null;
   if (logoEl && logoAsset) {
     try {
       logoEl.onerror = () => {
