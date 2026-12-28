@@ -6,7 +6,7 @@
 const PWA_BUILD = {
   "appId": "nox-lume-project-grim",
   "version": "10.0.0",
-  "coreVersion": "10.0.0-22c480fed3",
+  "coreVersion": "10.0.0-dfd3875651",
   "assetsVersion": "72c576c37c",
   "coreFiles": [
     "./index.html",

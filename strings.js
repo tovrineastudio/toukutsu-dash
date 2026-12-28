@@ -1,4 +1,4 @@
-import { getLang, isEn, isEs, tActorName, tTrapLabel } from './i18n.js?v=20261210-1';
+import { getLang, isEn, isEs, isPtBr, tActorName, tTrapLabel } from './i18n.js?v=20261210-1';
 
 const UI_LOCALES = {
   ja: {
@@ -85,6 +85,34 @@ const UI_LOCALES = {
     allDefeated: '¡TODOS CAÍDOS! ¡A LA SALIDA!',
     replay: 'DESDE EL INICIO',
   },
+  'pt-BR': {
+    title: 'Tomb Dash!',
+    genreLabel: 'Ação de Armadilhas de Um Botão',
+    hook: 'Desvie da armadilha. Faça eles caírem nela. Roube sete relíquias lendárias e jogue os mortos nas armadilhas para escapar!',
+    start: 'JOGAR',
+    resume: 'CONTINUAR',
+    run: 'CORRA!',
+    retry: 'DE NOVO',
+    retryWait: 'Recuperando o fôlego…',
+    next: 'PRÓXIMO',
+    nextVault: 'AO COFRE',
+    back: 'TÍTULO',
+    clear: 'FASE CONCLUÍDA!',
+    failed: 'PEGO!',
+    ending: 'O Saqueador que Nunca Aprende',
+    pauseTitle: 'PAUSA',
+    pauseStory: 'Uma pausa rápida. Pronto para voltar a correr?\n(SPACE / Clique / P / ESC para retomar)',
+    resumePlay: 'RETOMAR',
+    grimCatchphrase: '“Dessa vez é dinheiro fácil!”',
+    epilogue: 'Enfim Grim quebrou a maldição e garantiu uma montanha de tesouros para nunca mais trabalhar! Pena que outra caveira amaldiçoada já esteja no meio do saque…',
+    tip: 'Os ♥ sobre os mortos mostram o HP. Espere flechas altas passarem antes de pular para atingir quem vem atrás, e pise em botões ou pisos frágeis.',
+    jump: 'PULO SYNC!',
+    airborne: 'No ar',
+    buffered: 'Pulo na fila!',
+    landed: 'Pronto pra pular',
+    allDefeated: 'TODOS DERROTADOS! PARA A SAÍDA!',
+    replay: 'DO COMEÇO',
+  },
 };
 
 const CHAIN_LABELS = {
@@ -126,6 +154,19 @@ const CHAIN_LABELS = {
     'hammer->collapse': '¡SUELO DESTROZADO!',
     'seesaw->launch': '¡CATAPULTA!',
     _fallback: '¡CADENA!',
+  },
+  'pt-BR': {
+    'switch->domino': 'CADEIA DE BOTÃO!',
+    'switch->collapse': 'GELO QUEBRADO!',
+    'switch->spawner': 'CHUVA GELADA!',
+    'boulder->domino': 'DOMINÓ DE PEDRA!',
+    'snowball->domino': 'DOMINÓ DE NEVE!',
+    'cannonball->explosion': 'EXPLOSÃO DE CANHÃO!',
+    'chainBarrel->explosion': 'EXPLOSÃO EM CADEIA!',
+    'deadTouch->explosion': 'BARRIL DETONADO!',
+    'hammer->collapse': 'PISO DESTRUÍDO!',
+    'seesaw->launch': 'CATAPULTA!',
+    _fallback: 'CADEIA!',
   },
 };
 
@@ -271,6 +312,53 @@ const REASONS = {
     barrelBomb: 'Volado por un barril explosivo.',
     remaining: '¡Llegó a la salida, pero aún quedan muertos en pie!',
   },
+  'pt-BR': {
+    spike: 'Pisou em cheio nos espinhos do chão.',
+    pit: 'Caiu direto em um buraco.',
+    deck: 'Caiu pelo convés quebrado.',
+    lava: 'Mergulhou em uma fenda de lava.',
+    collapse: 'Caiu pelo piso frágil que desabou.',
+    roof: 'Bateu nos espinhos do teto.',
+    blade: 'Cortado por uma serra giratória.',
+    gear: 'Pego por uma engrenagem gigante.',
+    low: 'Tropeçou em um obstáculo baixo.',
+    wall: 'Não conseguiu passar pela mureta.',
+    pulse: 'Atingido por uma lança do chão.',
+    press: 'Esmagado por um pilar prensa.',
+    pendulum: 'Acertado por um pêndulo.',
+    hammer: 'Arremessado por um martelo pêndulo.',
+    firebar: 'Tostado por uma barra de fogo.',
+    chomp: 'Mordido por uma planta carnívora.',
+    snake: 'Picado por uma cobra gigante.',
+    hand: 'Agarrado por uma mão esquelética.',
+    mimic: 'Mordido por um baú mímico.',
+    flame: 'Chamuscado por um pilar de fogo.',
+    lavaWave: 'Engolido por uma onda de lava.',
+    arrow: 'Acertado por uma flecha.',
+    poisonArrow: 'Atingido por uma flecha venenosa.',
+    spear: 'Atravessado por uma lança voadora.',
+    axe: 'Acertado por um machado de guerra.',
+    boomerang: 'Nocauteado por um bumerangue gigante.',
+    cannonball: 'Explodido por uma bala de canhão.',
+    fireball: 'Queimado por uma bola de fogo.',
+    boulder: 'Atropelado por uma pedra rolante.',
+    ironBall: 'Esmagado por uma bola de ferro.',
+    barrel: 'Derrubado por um barril rolante.',
+    snowball: 'Engolido por uma bola de neve gigante.',
+    skull: 'Acertado por uma caveira saltitante.',
+    lavaBall: 'Acerto direto de uma bola de magma.',
+    rock: 'Esmagado por uma pedra que caiu.',
+    icicle: 'Atingido por uma estalactite de gelo.',
+    arrowRain: 'Pego por uma chuva de flechas.',
+    statue: 'Esmagado por uma estátua caída.',
+    ember: 'Queimado por uma chuva de magma.',
+    lightning: 'Frito por um raio.',
+    ghostSwarm: 'Assombrado por um bando fantasma.',
+    domino: 'Esmagado por um pilar dominó.',
+    explosion: 'Pego na explosão de um barril.',
+    barrelBomb: 'Explodido por um barril de pólvora.',
+    remaining: 'Chegou à saída, mas ainda há mortos de pé!',
+  },
 };
 
 const loc = () => UI_LOCALES[getLang()] || UI_LOCALES.ja;
@@ -314,6 +402,7 @@ export const ui = {
     const label = tActorName(name);
     if (isEn()) return `1 LEFT! FINISH ${label}!`;
     if (isEs()) return `¡QUEDA 1! ¡REMATA A ${label}!`;
+    if (isPtBr()) return `FALTA 1! ACABE COM ${label}!`;
     return `あと1体！ ${label} を仕留めろ！`;
   },
 
@@ -325,24 +414,28 @@ export const ui = {
   resumeAt(index, name) {
     if (isEn()) return `Resume at ${ui.stage(index)} · ${name}`;
     if (isEs()) return `Seguir en ${ui.stage(index)} · ${name}`;
+    if (isPtBr()) return `Retomar em ${ui.stage(index)} · ${name}`;
     return '再開地点　' + ui.stage(index) + '・' + name;
   },
 
   progress(cleared, total) {
     if (isEn()) return `Cleared ${cleared} / ${total}`;
     if (isEs()) return `Completados ${cleared} / ${total}`;
+    if (isPtBr()) return `Concluídas ${cleared} / ${total}`;
     return 'クリア済み ' + cleared + ' / ' + total;
   },
 
   loot(name) {
     if (isEn()) return `RELIC: ${name}`;
     if (isEs()) return `RELIQUIA: ${name}`;
+    if (isPtBr()) return `RELÍQUIA: ${name}`;
     return '財宝　' + name;
   },
 
   relicProgress(collected, total) {
     if (isEn()) return `Relics ${collected}/${total}`;
     if (isEs()) return `Reliquias ${collected}/${total}`;
+    if (isPtBr()) return `Relíquias ${collected}/${total}`;
     return `伝説の財宝 ${collected}/${total}`;
   },
 
@@ -353,6 +446,7 @@ export const ui = {
   totalDefeated(defeated, total) {
     if (isEn()) return `Defeated ${defeated} / ${total}`;
     if (isEs()) return `Derrotados ${defeated} / ${total}`;
+    if (isPtBr()) return `Derrotados ${defeated} / ${total}`;
     return `撃退 ${defeated} / ${total}体`;
   },
 
@@ -372,6 +466,13 @@ export const ui = {
       }
       return label ? `¡KO: ${label}!` : '¡KO!';
     }
+    if (isPtBr()) {
+      if (count >= 2) {
+        const prefix = count === 2 ? 'KO DUPLO!!' : count === 3 ? 'KO TRIPLO!!' : `MULTI KO ×${count}!!`;
+        return label ? `${prefix} (${label})` : prefix;
+      }
+      return label ? `KO: ${label}!` : 'KO!';
+    }
     if (count >= 2) return label ? `同時撃退 ${count}体!!（${label}）` : `同時撃退 ${count}体!!`;
     return label ? `${label}で撃破！` : '撃退！';
   },
@@ -386,6 +487,10 @@ export const ui = {
     if (isEs()) {
       if (chainType) return `¡KO por ${tLabel}! (${ui.chainLabel(chainType)} · ${tActor})`;
       return `¡KO por ${tLabel}! (${tActor})`;
+    }
+    if (isPtBr()) {
+      if (chainType) return `KO por ${tLabel}! (${ui.chainLabel(chainType)} · ${tActor})`;
+      return `KO por ${tLabel}! (${tActor})`;
     }
     if (chainType) return `${tLabel}で撃破！（${ui.chainLabel(chainType)}・${tActor}）`;
     return `${tLabel}で撃破！（${tActor}）`;
@@ -406,6 +511,13 @@ export const ui = {
         ground: 'salta antes',
       }[kind] || 'prueba otro tiempo';
     }
+    if (isPtBr()) {
+      return {
+        overhead: 'pule após passar',
+        switch: 'pise sem pular',
+        ground: 'pule antes',
+      }[kind] || 'tente outro tempo';
+    }
     return {
       overhead: '通過後に跳ぶ',
       switch: '跳ばずに踏む',
@@ -416,12 +528,14 @@ export const ui = {
   damageCombo(count) {
     if (isEn()) return count >= 2 ? `${count}x HIT COMBO!` : '1 HIT!';
     if (isEs()) return count >= 2 ? `¡COMBO ×${count}!` : '¡1 GOLPE!';
+    if (isPtBr()) return count >= 2 ? `COMBO ×${count}!` : '1 GOLPE!';
     return count >= 2 ? `${count}連続 HIT!` : '1 HIT!';
   },
 
   tally(count, totalHp) {
     if (isEn()) return `${count} ${count === 1 ? 'Pursuer' : 'Pursuers'} / ${totalHp} Total HP`;
     if (isEs()) return `${count} ${count === 1 ? 'Perseguidor' : 'Perseguidores'} / ${totalHp} HP`;
+    if (isPtBr()) return `${count} ${count === 1 ? 'Perseguidor' : 'Perseguidores'} / ${totalHp} HP`;
     return `追跡者 ${count} 体 / 合計HP ${totalHp}`;
   },
 
@@ -529,6 +643,60 @@ export const ui = {
         if (summary.unpressedSwitches > 0) {
           const n = summary.unpressedSwitches;
           lines.push(`Saltaste ${n} ${n === 1 ? 'interruptor' : 'interruptores'} (corre por el suelo para pisarlo)`);
+        }
+      }
+      return lines.join('\n');
+    }
+
+    if (isPtBr()) {
+      const lines = [REASONS['pt-BR'][summary.cause] || 'Caiu em uma armadilha.'];
+      const remList = summary.survivors
+        .slice(0, 3)
+        .map(s => `${tActorName(s.name)} (♥${s.hp}/${s.maxHp})`)
+        .join(', ');
+      const moreCount = summary.survivors.length - 3;
+      const more = moreCount > 0 ? ` +${moreCount} mais` : '';
+
+      if (summary.cause === 'remaining') {
+        lines.push(`De pé: ${remList}${more} (HP ${summary.remainingHp}/${summary.totalHp})`);
+        if (summary.hitCount > 0) {
+          const hitLocs = summary.recentHits.map(h => `${h.pct}% ${tTrapLabel(h.label)}`).join(' / ');
+          lines.push(`Acertos: ${summary.hitCount} (Recentes: ${hitLocs})`);
+        } else {
+          lines.push('Acertos: 0 (Só desviar não derruba os mortos!)');
+        }
+        const passed = [];
+        for (const s of summary.survivors) {
+          for (const t of s.passedTraps) {
+            const action =
+              t.hintKind === 'overhead'
+                ? ' (pule após passar)'
+                : t.hintKind === 'ground'
+                  ? ' (pule antes)'
+                  : '';
+            const text = `${t.pct}% ${tTrapLabel(t.label)}${action}`;
+            if (!passed.includes(text)) passed.push(text);
+          }
+        }
+        if (passed.length) {
+          lines.push(`Armadilhas perdidas: ${passed.slice(-2).join(' / ')}`);
+        }
+        if (summary.unpressedSwitches > 0) {
+          const n = summary.unpressedSwitches;
+          lines.push(`${n} ${n === 1 ? 'botão não pisado' : 'botões não pisados'} (passe por cima para ativar uma cadeia atrás)`);
+        }
+      } else {
+        const rem = summary.remainingCount;
+        lines.push(`Avanço ${summary.progressPct}% / ${rem} ${rem === 1 ? 'morto' : 'mortos'} (HP ${summary.remainingHp}/${summary.totalHp})`);
+        if (summary.hitCount > 0) {
+          const lastHit = summary.recentHits[summary.recentHits.length - 1];
+          lines.push(`Acertos: ${summary.hitCount} (Último: ${lastHit.pct}% ${tTrapLabel(lastHit.label)})`);
+        } else if (summary.progressPct >= 20) {
+          lines.push('Acertos: 0 (Use botões de chão, pulos antecipados ou armadilhas altas!)');
+        }
+        if (summary.unpressedSwitches > 0) {
+          const n = summary.unpressedSwitches;
+          lines.push(`Você pulou ${n} ${n === 1 ? 'botão' : 'botões'} (corra no chão para apertar)`);
         }
       }
       return lines.join('\n');

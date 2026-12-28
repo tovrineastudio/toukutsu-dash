@@ -4,13 +4,13 @@
 // =============================================================================
 
 export const LANG_STORAGE_KEY = 'tovrinea.project-grim.lang.v1';
-export const SUPPORTED_LANGS = ['ja', 'en', 'es'];
+export const SUPPORTED_LANGS = ['ja', 'en', 'es', 'pt-BR'];
 
 let currentLang = readSavedLang();
 const listeners = new Set();
 
 function normalizeLang(value) {
-  if (value === 'en' || value === 'es') return value;
+  if (value === 'en' || value === 'es' || value === 'pt-BR') return value;
   return 'ja';
 }
 
@@ -33,6 +33,10 @@ export function isEn() {
 
 export function isEs() {
   return currentLang === 'es';
+}
+
+export function isPtBr() {
+  return currentLang === 'pt-BR';
 }
 
 export function setLang(nextLang) {
@@ -296,10 +300,121 @@ export const TRAP_LABELS_ES = {
   '罠': 'Trampa',
 };
 
+export const STAGE_NAMES_PT_BR = {
+  tomb: 'A Cripta do Faraó',
+  jungle: 'Templo da Selva',
+  crypt: 'Catacumbas Medievais',
+  wreck: 'Cemitério de Navios',
+  palace: 'Mausoléu do Imperador',
+  ice: 'A Tumba Congelada',
+  lava: 'Tumba do Rei do Submundo',
+  vault: 'Vingança dos Mortos',
+};
+
+export const LOOT_NAMES_PT_BR = {
+  tomb: 'Escaravelho Dourado',
+  jungle: 'Ídolo de Jade',
+  crypt: 'Cálice Sagrado',
+  wreck: 'Coroa de Ouro',
+  palace: 'Selo Imperial de Jade',
+  ice: 'Joia Azul Lendária',
+  lava: 'Relíquia de Obsidiana',
+  vault: 'Grande Tesouro do Grim',
+};
+
+export const ACTOR_NAMES_PT_BR = {
+  'グリム・バックリー': 'Grim Buckley',
+  '古代のミイラ': 'Múmia Antiga',
+  '骸骨兵士': 'Soldado Esqueleto',
+  '怒れるファラオ': 'Faraó Furioso',
+  '古代の槍兵': 'Lanceiro Antigo',
+  '仮面の戦士': 'Guerreiro Mascarado',
+  '神殿の呪術師': 'Xamã do Templo',
+  '神殿の守護者': 'Guardião do Templo',
+  '重装甲の骸骨騎士': 'Cavaleiro Esqueleto',
+  '下級骸骨騎士': 'Escudeiro Esqueleto',
+  '首なし騎士': 'Cavaleiro sem Cabeça',
+  '骸骨船長': 'Capitão Esqueleto',
+  '片腕の海賊': 'Pirata de Um Braço',
+  '骸骨砲手': 'Artilheiro Esqueleto',
+  '亡霊航海士': 'Navegador Fantasma',
+  '骸骨船員': 'Marujo Esqueleto',
+  'キョンシー': 'Jiangshi',
+  '下級キョンシー': 'Jiangshi Menor',
+  '死者の武将': 'General Morto-Vivo',
+  '怒れる皇帝': 'Imperador Furioso',
+  '骸骨ヴァイキング': 'Viking Esqueleto',
+  '不死の戦士': 'Guerreiro Imortal',
+  '亡霊の祭司': 'Sacerdote Fantasma',
+  '死者の族長': 'Chefe Morto-Vivo',
+  '死者の魔術師': 'Feiticeiro Morto-Vivo',
+  '骸骨の死刑執行人': 'Carrasco Esqueleto',
+  '冥界の番人': 'Carcereiro Infernal',
+  '冥界の王': 'Rei do Submundo',
+};
+
+export const TRAP_LABELS_PT_BR = {
+  '地面トゲ': 'Espinhos',
+  '頭上トゲ': 'Espinhos no Teto',
+  '回転刃': 'Serra Giratória',
+  '巨大歯車': 'Engrenagem',
+  '障害物': 'Obstáculo',
+  '段差': 'Mureta',
+  '床槍': 'Lança de Chão',
+  '落とし穴': 'Buraco',
+  '崩れた甲板': 'Convés Quebrado',
+  '溶岩裂け目': 'Fenda de Lava',
+  '崩落床': 'Piso Frágil',
+  '石柱プレス': 'Pilar Prensa',
+  '振り子罠': 'Pêndulo',
+  '振り子ハンマー': 'Martelo Pêndulo',
+  '振り子船具': 'Mastro Pêndulo',
+  '振り子斧': 'Machado Pêndulo',
+  '回転火炎棒': 'Barra de Fogo',
+  '食虫植物': 'Planta Carnívora',
+  '巨大蛇': 'Cobra Gigante',
+  '巨大な手': 'Mão Esquelética',
+  'ミミック': 'Baú Mímico',
+  '火柱': 'Pilar de Fogo',
+  '溶岩の波': 'Onda de Lava',
+  '矢': 'Flecha',
+  '毒矢': 'Flecha Venenosa',
+  '槍': 'Lança Voadora',
+  '戦斧': 'Machado de Guerra',
+  'ブーメラン': 'Bumerangue',
+  '砲弾': 'Bala de Canhão',
+  '火球': 'Bola de Fogo',
+  '大岩': 'Pedra Rolante',
+  '鉄球': 'Bola de Ferro',
+  '大樽': 'Barril Rolante',
+  '雪玉': 'Bola de Neve',
+  '骸骨の頭': 'Caveira Saltitante',
+  '溶岩弾': 'Bola de Magma',
+  '落石': 'Pedra Caindo',
+  '氷柱': 'Estalactite',
+  '矢の雨': 'Chuva de Flechas',
+  '落下石像': 'Estátua Caindo',
+  '落雷': 'Raio',
+  '幽霊の群れ': 'Bando Fantasma',
+  'ドミノ石柱': 'Pilar Dominó',
+  '爆発樽': 'Barril de Pólvora',
+  '爆発する樽': 'Barril Explosivo',
+  '踏みスイッチ': 'Botão de Chão',
+  'シーソー床': 'Gangorra',
+  '流砂': 'Areia Movediça',
+  'コンベア': 'Esteira',
+  '氷床': 'Gelo Escorregadio',
+  '強風': 'Ventania',
+  '間欠泉': 'Gêiser',
+  '飛来物': 'Projétil',
+  '罠': 'Armadilha',
+};
+
 export function tStageName(stage, lang = currentLang) {
   if (!stage) return '';
   if (lang === 'en') return STAGE_NAMES_EN[stage.theme] || stage.name;
   if (lang === 'es') return STAGE_NAMES_ES[stage.theme] || stage.name;
+  if (lang === 'pt-BR') return STAGE_NAMES_PT_BR[stage.theme] || stage.name;
   return stage.name;
 }
 
@@ -307,6 +422,7 @@ export function tLootName(stage, lang = currentLang) {
   if (!stage) return '';
   if (lang === 'en') return LOOT_NAMES_EN[stage.theme] || stage.loot;
   if (lang === 'es') return LOOT_NAMES_ES[stage.theme] || stage.loot;
+  if (lang === 'pt-BR') return LOOT_NAMES_PT_BR[stage.theme] || stage.loot;
   return stage.loot;
 }
 
@@ -314,6 +430,7 @@ export function tActorName(name, lang = currentLang) {
   if (!name) return '';
   if (lang === 'en') return ACTOR_NAMES_EN[name] || name;
   if (lang === 'es') return ACTOR_NAMES_ES[name] || name;
+  if (lang === 'pt-BR') return ACTOR_NAMES_PT_BR[name] || name;
   return name;
 }
 
@@ -321,6 +438,7 @@ export function tTrapLabel(label, lang = currentLang) {
   if (!label) return '';
   if (lang === 'en') return TRAP_LABELS_EN[label] || label;
   if (lang === 'es') return TRAP_LABELS_ES[label] || label;
+  if (lang === 'pt-BR') return TRAP_LABELS_PT_BR[label] || label;
   return label;
 }
 
@@ -526,6 +644,72 @@ export const SYSTEM_COPY = {
     canvasAllDefeatedFallback: '¡TODOS CAÍDOS! ¡A LA SALIDA!',
     canvasChainFallback: '¡CADENA!',
     canvasLastOneFallback: '¡QUEDA 1! ¡REMÁTALO!',
+  },
+  'pt-BR': {
+    docTitle: 'Tomb Dash! — Ver.10.0 GAME JAM EDITION | Tovrinea Studio',
+    gameAria: 'Tomb Dash!',
+    canvasAria: 'Percurso onde Grim e os mortos correm',
+    settingsAria: 'Ajustes de som, efeitos e tela',
+    stageSelectAria: 'Seleção de fase',
+    langSwitchAria: 'Mudar idioma',
+    pauseTitleAttr: 'Pausar (P / ESC)',
+    btnTitle: 'TÍTULO',
+    btnTitleAttr: 'Voltar ao título',
+    muteTitleAttr: 'Ativar/desativar som',
+    bgmTitleAttr: 'Volume da música',
+    sfxTitleAttr: 'Volume dos efeitos',
+    shakeOn: 'TREME ON',
+    shakeOff: 'TREME OFF',
+    shakeTitleAttr: 'Ativar/desativar tremor de tela',
+    fsEnterAttr: 'Tela cheia',
+    fsExitAttr: 'Sair da tela cheia',
+    fsExitError: 'Não foi possível sair da tela cheia. Tente pressionar ESC.',
+    fsStandaloneNotice: 'Rodando em tela cheia como app da tela inicial.',
+    fsIosUnsupported: 'No iPhone, use Compartilhar → “Adicionar à Tela de Início” para jogar em tela cheia.',
+    fsUnsupported: 'Este navegador não suporta tela cheia (você pode jogar normalmente aqui).',
+    fsFailed: 'Não foi possível ativar a tela cheia (você pode continuar jogando normalmente).',
+    progressLabel: 'SAÍDA',
+    remainingLabel: 'MORTOS',
+    jumpAria: 'Pular',
+    controlHtml: '<kbd>SPACE</kbd> / Clique / Toque',
+    objective: 'Zere o HP de todos os mortos e chegue à saída',
+    calloutControls: 'CONTROLES',
+    calloutHint: 'DICA',
+    stageLocked: name => `${name} (Bloqueada)`,
+    installAppLabel: 'INSTALAR APP',
+    installAppAttr: 'Instalar como app no celular ou PC',
+    installStarted: 'Iniciando instalação do app…',
+    installDone: 'Tomb Dash! instalado!',
+    iosModalTitle: 'Adicionar à Tela de Início',
+    iosModalLead: 'No iPhone / iPad, instale o jogo pelo menu Compartilhar do Safari.',
+    iosStep1: 'Toque no botão <strong>Compartilhar (□↑)</strong> no Safari',
+    iosStep2: 'Role e selecione <strong>“Adicionar à Tela de Início”</strong>',
+    iosStep3: 'Toque em <strong>“Adicionar”</strong> no topo direito para abrir em tela cheia',
+    iosModalClose: 'Fechar',
+    pwaUpdateText: 'Nova versão disponível',
+    pwaUpdateNow: 'Atualizar',
+    pwaUpdating: 'Atualizando…',
+    pwaUpdateLater: 'Depois',
+    offlineBadge: 'Modo offline (jogável pelo cache)',
+    orientRecommended: 'Recomendamos jogar na horizontal',
+    orientPwaPortrait: 'Gire o aparelho para a horizontal',
+    // Canvas in-game callouts (concise to avoid clipping)
+    canvasExit: 'SAÍDA',
+    canvasWaitOverhead: 'ESPERA…',
+    canvasMultiTag: n => `×${n} MULTI`,
+    canvasJumpNow: 'PULA AGORA!',
+    canvasStepSwitch: 'PISA, NÃO PULA!',
+    canvasRetryOverhead: 'ERROU · PULE APÓS PASSAR',
+    canvasRetrySwitch: 'PULOU · PISE NO BOTÃO',
+    canvasRetryGround: 'ERROU · PULE ANTES',
+    canvasKillSync: 'KO NO SYNC!',
+    canvasKillSwitch: 'KO EM CADEIA!',
+    canvasKillBait: 'KO NA ARMADILHA!',
+    canvasHitFatal: label => `KO: ${label}!`,
+    canvasHitDamage: label => `-1 ${label}`,
+    canvasAllDefeatedFallback: 'TODOS DERROTADOS! PARA A SAÍDA!',
+    canvasChainFallback: 'CADEIA!',
+    canvasLastOneFallback: 'FALTA 1! ACABE COM ELE!',
   },
 };
 

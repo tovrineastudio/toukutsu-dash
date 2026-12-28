@@ -1170,13 +1170,14 @@ button:disabled { opacity: .67; cursor: default }
   box-shadow: inset 0 1.5px 0 rgba(255, 240, 196, .18), 0 4px 0 #120818, 0 8px 18px rgba(0, 0, 0, .66);
 }
 .lang-btn {
-  min-width: 42px;
-  min-height: 34px;
-  padding: 4px 10px;
-  font-size: 13px;
+  min-width: 36px;
+  min-height: 32px;
+  padding: 4px 8px;
+  font-size: 12px;
   font-weight: 900;
-  letter-spacing: .07em;
+  letter-spacing: .05em;
   line-height: 1;
+  white-space: nowrap;
   color: #d9c7b2;
   background: transparent;
   border: 1.5px solid transparent;
@@ -1203,9 +1204,10 @@ button:disabled { opacity: .67; cursor: default }
   text-shadow: none;
 }
 
-/* English & Spanish typography adjustments to prevent overflow, clipping, or cramped lines */
+/* English, Spanish & Brazilian Portuguese typography adjustments to prevent overflow/clipping */
 html[lang="en"] .panel[data-mode="title"] h1,
-html[lang="es"] .panel[data-mode="title"] h1 {
+html[lang="es"] .panel[data-mode="title"] h1,
+html[lang="pt-BR"] .panel[data-mode="title"] h1 {
   font-size: 62px;
   line-height: 1.02;
   letter-spacing: -.02em;
@@ -1220,14 +1222,16 @@ html[lang="es"] .panel[data-mode="title"] h1 {
     0 14px 28px rgba(6, 3, 12, 0.85);
 }
 html[lang="en"] .panel-copy,
-html[lang="es"] .panel-copy {
+html[lang="es"] .panel-copy,
+html[lang="pt-BR"] .panel-copy {
   overflow-wrap: break-word;
 }
 html[lang="en"] .panel[data-mode="title"] .panel-meta {
   font-size: 15px;
   letter-spacing: .03em;
 }
-html[lang="es"] .panel[data-mode="title"] .panel-meta {
+html[lang="es"] .panel[data-mode="title"] .panel-meta,
+html[lang="pt-BR"] .panel[data-mode="title"] .panel-meta {
   font-size: 14.5px;
   letter-spacing: .02em;
 }
@@ -1235,7 +1239,8 @@ html[lang="en"] .panel[data-mode="title"][data-has-art="true"] p {
   font-size: 12.6px;
   line-height: 1.38;
 }
-html[lang="es"] .panel[data-mode="title"][data-has-art="true"] p {
+html[lang="es"] .panel[data-mode="title"][data-has-art="true"] p,
+html[lang="pt-BR"] .panel[data-mode="title"][data-has-art="true"] p {
   font-size: 12.2px;
   line-height: 1.36;
 }
@@ -1243,12 +1248,14 @@ html[lang="en"] .panel[data-mode="intro"] h1 {
   font-size: 24px;
   line-height: 1.14;
 }
-html[lang="es"] .panel[data-mode="intro"] h1 {
+html[lang="es"] .panel[data-mode="intro"] h1,
+html[lang="pt-BR"] .panel[data-mode="intro"] h1 {
   font-size: 22.5px;
   line-height: 1.12;
 }
 html[lang="en"] .panel[data-mode="intro"] .eyebrow,
-html[lang="es"] .panel[data-mode="intro"] .eyebrow {
+html[lang="es"] .panel[data-mode="intro"] .eyebrow,
+html[lang="pt-BR"] .panel[data-mode="intro"] .eyebrow {
   font-size: 11.5px;
   letter-spacing: .08em;
 }
@@ -1256,7 +1263,8 @@ html[lang="en"] .panel[data-mode="intro"] #story {
   font-size: 12.5px;
   line-height: 1.38;
 }
-html[lang="es"] .panel[data-mode="intro"] #story {
+html[lang="es"] .panel[data-mode="intro"] #story,
+html[lang="pt-BR"] .panel[data-mode="intro"] #story {
   font-size: 12px;
   line-height: 1.34;
 }
@@ -1264,7 +1272,8 @@ html[lang="en"] .panel[data-mode="intro"] .panel-quote {
   font-size: 12.5px;
   line-height: 1.32;
 }
-html[lang="es"] .panel[data-mode="intro"] .panel-quote {
+html[lang="es"] .panel[data-mode="intro"] .panel-quote,
+html[lang="pt-BR"] .panel[data-mode="intro"] .panel-quote {
   font-size: 12px;
   line-height: 1.3;
 }
@@ -1272,7 +1281,8 @@ html[lang="en"] .panel-callout {
   font-size: 11.4px;
   line-height: 1.34;
 }
-html[lang="es"] .panel-callout {
+html[lang="es"] .panel-callout,
+html[lang="pt-BR"] .panel-callout {
   font-size: 11px;
   line-height: 1.32;
 }
@@ -1280,66 +1290,77 @@ html[lang="en"] .panel[data-mode="cleared"] #story {
   font-size: 15px;
   line-height: 1.48;
 }
-html[lang="es"] .panel[data-mode="cleared"] #story {
+html[lang="es"] .panel[data-mode="cleared"] #story,
+html[lang="pt-BR"] .panel[data-mode="cleared"] #story {
   font-size: 14.4px;
   line-height: 1.44;
 }
 html[lang="en"] .panel[data-mode="ending"][data-has-art="true"] .panel-header,
-html[lang="es"] .panel[data-mode="ending"][data-has-art="true"] .panel-header {
+html[lang="es"] .panel[data-mode="ending"][data-has-art="true"] .panel-header,
+html[lang="pt-BR"] .panel[data-mode="ending"][data-has-art="true"] .panel-header {
   max-width: 560px;
 }
 html[lang="en"] .panel[data-mode="ending"][data-has-art="true"] h1 {
   font-size: 25px;
   line-height: 1.1;
 }
-html[lang="es"] .panel[data-mode="ending"][data-has-art="true"] h1 {
-  font-size: 24px;
+html[lang="es"] .panel[data-mode="ending"][data-has-art="true"] h1,
+html[lang="pt-BR"] .panel[data-mode="ending"][data-has-art="true"] h1 {
+  font-size: 23.5px;
   line-height: 1.1;
 }
 html[lang="en"] .panel[data-mode="ending"][data-has-art="true"] #story {
   font-size: 11.8px;
   line-height: 1.32;
 }
-html[lang="es"] .panel[data-mode="ending"][data-has-art="true"] #story {
+html[lang="es"] .panel[data-mode="ending"][data-has-art="true"] #story,
+html[lang="pt-BR"] .panel[data-mode="ending"][data-has-art="true"] #story {
   font-size: 11.3px;
   line-height: 1.3;
 }
 html[lang="en"] .panel[data-mode="failed"] .panel-content {
   width: 470px;
 }
-html[lang="es"] .panel[data-mode="failed"] .panel-content {
+html[lang="es"] .panel[data-mode="failed"] .panel-content,
+html[lang="pt-BR"] .panel[data-mode="failed"] .panel-content {
   width: 490px;
 }
 html[lang="en"] .panel[data-mode="failed"] p {
   font-size: 13.5px;
   line-height: 1.44;
 }
-html[lang="es"] .panel[data-mode="failed"] p {
+html[lang="es"] .panel[data-mode="failed"] p,
+html[lang="pt-BR"] .panel[data-mode="failed"] p {
   font-size: 13px;
   line-height: 1.42;
 }
 html[lang="en"] .hud strong {
   font-size: 18px;
 }
-html[lang="es"] .hud strong {
+html[lang="es"] .hud strong,
+html[lang="pt-BR"] .hud strong {
   font-size: 17px;
 }
-html[lang="es"] .hud .hp-total {
+html[lang="es"] .hud .hp-total,
+html[lang="pt-BR"] .hud .hp-total {
   font-size: 12.5px;
 }
 html[lang="en"] .feedback {
   font-size: 20px;
 }
-html[lang="es"] .feedback {
+html[lang="es"] .feedback,
+html[lang="pt-BR"] .feedback {
   font-size: 18.5px;
 }
 html[lang="en"] footer {
   font-size: 12.5px;
 }
-html[lang="es"] footer {
+html[lang="es"] footer,
+html[lang="pt-BR"] footer {
   font-size: 12px;
 }
-html[lang="es"] .audio-bar .mini-btn {
+html[lang="es"] .audio-bar .mini-btn,
+html[lang="pt-BR"] .audio-bar .mini-btn {
   font-size: 11.5px;
 }
 

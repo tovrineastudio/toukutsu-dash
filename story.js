@@ -54,6 +54,10 @@ const TITLE_COPY_LOCALES = {
     main: 'Saltas tú. Saltan los muertos.',
     sub: 'Esquiva la trampa. Haz que caigan ellos. ¡Roba siete reliquias y huye lanzando a los muertos contra las trampas!',
   },
+  'pt-BR': {
+    main: 'Você pula. Os mortos pulam.',
+    sub: 'Desvie da armadilha. Faça eles caírem nela. Roube sete relíquias lendárias e jogue os mortos nas armadilhas para escapar!',
+  },
 };
 
 export const TITLE_COPY = {
@@ -333,6 +337,85 @@ export const STAGE_STORIES_ES = {
   },
 };
 
+export const STAGE_STORIES_PT_BR = {
+  tomb: {
+    story:
+      'Em busca de sete relíquias lendárias, o saqueador ganancioso Grim Buckley invade uma cripta antiga. Ao pegar o Escaravelho Dourado, os mortos despertam — e uma maldição faz eles pularem sempre que ele pula!',
+    quote: '“Dessa vez é dinheiro fácil! …Espera, que loucura é essa?!”',
+    controls:
+      'Pressione SPACE, Clique ou Toque para pular. Os mortos pulam juntos: desvie das armadilhas, atraia os inimigos para elas e corra até a saída!',
+    hint:
+      'Deixe flechas altas passarem antes de pular para atingir os de trás. Use botões de chão e pedras dominó. Os corações mostram o HP.',
+    clearStory:
+      'Grim virou a maldição contra os mortos e escapou! Com o Escaravelho Dourado na bolsa, já mira a próxima relíquia.',
+  },
+  jungle: {
+    story:
+      '“Com essa maldição, ninguém me segura!” Todo confiante, Grim entra no templo da selva e rouba o Ídolo de Jade — acordando os guardiões e uma planta carnívora gigante!',
+    quote: '“Ninguém me avisou que até as plantas ficam bravas!”',
+    controls: null,
+    hint: 'Use areia movediça, pilares com botão e flechas venenosas altas para quebrar a fila dos mortos.',
+    clearStory:
+      'Ídolo de Jade garantido! Grim já está começando a se achar um gênio do saque.',
+  },
+  crypt: {
+    story:
+      'Sob um velho castelo, Grim encontra o Cálice Sagrado! Assim que o puxa, cavaleiros de armadura — e um cavaleiro sem cabeça carregando o próprio crânio — se levantam.',
+    quote: '“Você nem tem cabeça! Como ainda está atrás de mim?!”',
+    controls: null,
+    hint: 'Use botões de chão, martelos, pisos frágeis e machados altos para derrubar os cavaleiros resistentes.',
+    clearStory:
+      'Grim despistou os cavaleiros e levou o Cálice. O saco de tesouros fica cada vez mais pesado.',
+  },
+  wreck: {
+    story:
+      'Em um navio naufragado, Grim acha uma Coroa de Ouro. Ele a coloca na cabeça por um segundo — e o Capitão Esqueleto desperta ordenando fogo total de canhão!',
+    quote: '“Ei, eu só estava experimentando!”',
+    controls: null,
+    hint: 'Use balas de canhão, barris de pólvora em cadeia e gangorras para derrubar os piratas.',
+    clearStory:
+      'A Coroa de Ouro também foi pro saco. Nada mais segura a ganância do Grim.',
+  },
+  palace: {
+    story:
+      'Invadindo um luxuoso palácio subterrâneo, Grim rouba o Selo Imperial de Jade. Na hora despertam o general, os jiangshi — e até o próprio Imperador furioso!',
+    quote: '“Majestade! Podemos conversar correndo?!”',
+    controls: null,
+    hint: 'Aproveite bumerangues, botões de armadilha, estátuas que caem e as lanças altas no final.',
+    clearStory:
+      'Grim escapou da fúria imperial com o Selo de Jade. O caminho até o cofre secreto está quase aberto.',
+  },
+  ice: {
+    story:
+      'Na tumba congelada, Grim arranca uma enorme Joia Azul do altar. Uma nevasca explode na hora e um bando de vikings mortos-vivos parte para cima dele!',
+    quote: '“Que frio! Que medo! Mas essa joia eu não devolvo!”',
+    controls: null,
+    hint: 'Use gelo escorregadio, ventanias, estalactites, botões, molas e bolas de neve dominó.',
+    clearStory:
+      'Tremendo de frio, Grim fugiu com a Joia Azul. Pelo mapa, a última relíquia fica… no Submundo.',
+  },
+  lava: {
+    story:
+      'Pela sétima e última relíquia, Grim desce até o Submundo. Ao agarrar a Relíquia de Obsidiana, tudo treme e o Rei do Submundo parte furioso atrás dele!',
+    quote: '“Pra nunca mais trabalhar, eu roubo até o Submundo!”',
+    controls: null,
+    hint: 'Use gêiseres, barras de fogo, ondas de lava, mãos esqueléticas e as bolas de fogo finais.',
+    clearStory:
+      'As sete relíquias reunidas! Uma luz roxa revela o Grande Cofre no mapa — enquanto a maldição pulsa sinistramente no saco de Grim.',
+    clearStoryPartial:
+      'Grim escapou com a Relíquia de Obsidiana! Mas dentro do saco, a antiga maldição pulsa de forma sinistra.',
+    nextAction: 'AO COFRE',
+  },
+  vault: {
+    story:
+      'As sete relíquias abrem o Grande Cofre secreto! Na hora a defesa final dispara e os oito guardiões dos roubos passados voltam juntos. Dessa vez, não vão deixar Grim — nem o tesouro — escapar!',
+    quote: '“Dessa vez é dinheiro fácil! …Vocês de novo?!”',
+    controls: null,
+    hint: 'Domine todas as armadilhas! Derrote os 8 perseguidores e chegue à saída com o grande tesouro!',
+    clearStory: null,
+  },
+};
+
 const ENDING_STORIES = {
   ja: {
     eyebrow: '全8ステージクリア',
@@ -364,6 +447,16 @@ const ENDING_STORIES = {
     credit: 'Developed by Tovrinea Studio',
     action: 'AL TÍTULO',
   },
+  'pt-BR': {
+    eyebrow: '8 FASES CONCLUÍDAS',
+    heading: 'O Saqueador que Nunca Aprende',
+    epilogue:
+      'Enfim Grim quebrou a maldição e garantiu uma montanha de tesouros para nunca mais trabalhar! Pena que outra caveira amaldiçoada já esteja no meio do saque…',
+    quote: '“Da próxima vez também é dinheiro fácil!”',
+    finale: 'THE END...?',
+    credit: 'Developed by Tovrinea Studio',
+    action: 'TÍTULO',
+  },
 };
 
 export const ENDING_STORY = {
@@ -388,6 +481,9 @@ export function getStageStory(theme, lang = getLang()) {
   }
   if (lang === 'es' && STAGE_STORIES_ES[theme]) {
     return { ...base, ...STAGE_STORIES_ES[theme] };
+  }
+  if (lang === 'pt-BR' && STAGE_STORIES_PT_BR[theme]) {
+    return { ...base, ...STAGE_STORIES_PT_BR[theme] };
   }
   return base;
 }
