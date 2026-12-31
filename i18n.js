@@ -4,13 +4,13 @@
 // =============================================================================
 
 export const LANG_STORAGE_KEY = 'tovrinea.project-grim.lang.v1';
-export const SUPPORTED_LANGS = ['ja', 'en', 'es', 'pt-BR'];
+export const SUPPORTED_LANGS = ['ja', 'en', 'es', 'pt-BR', 'zh-TW'];
 
 let currentLang = readSavedLang();
 const listeners = new Set();
 
 function normalizeLang(value) {
-  if (value === 'en' || value === 'es' || value === 'pt-BR') return value;
+  if (value === 'en' || value === 'es' || value === 'pt-BR' || value === 'zh-TW') return value;
   return 'ja';
 }
 
@@ -37,6 +37,10 @@ export function isEs() {
 
 export function isPtBr() {
   return currentLang === 'pt-BR';
+}
+
+export function isZhTw() {
+  return currentLang === 'zh-TW';
 }
 
 export function setLang(nextLang) {
@@ -410,11 +414,122 @@ export const TRAP_LABELS_PT_BR = {
   '罠': 'Armadilha',
 };
 
+export const STAGE_NAMES_ZH_TW = {
+  tomb: '法老的古墓',
+  jungle: '受詛咒的叢林神殿',
+  crypt: '中世紀地下墓穴',
+  wreck: '海盜沉船墓場',
+  palace: '東方皇帝陵',
+  ice: '冰封古代墳墓',
+  lava: '冥界之王陵墓',
+  vault: '亡靈大反撲',
+};
+
+export const LOOT_NAMES_ZH_TW = {
+  tomb: '受詛咒的黃金聖甲蟲',
+  jungle: '翡翠偶像',
+  crypt: '騎士聖杯',
+  wreck: '黃金王冠',
+  palace: '皇帝的翡翠玉璽',
+  ice: '傳說藍寶石',
+  lava: '黑曜石秘寶',
+  vault: '格林的大批寶藏',
+};
+
+export const ACTOR_NAMES_ZH_TW = {
+  'グリム・バックリー': '格林‧巴克利',
+  '古代のミイラ': '古代木乃伊',
+  '骸骨兵士': '骷髏士兵',
+  '怒れるファラオ': '暴怒法老',
+  '古代の槍兵': '古代槍兵',
+  '仮面の戦士': '面具戰士',
+  '神殿の呪術師': '神殿巫師',
+  '神殿の守護者': '神殿守護者',
+  '重装甲の骸骨騎士': '重甲骷髏騎士',
+  '下級骸骨騎士': '下級骷髏騎士',
+  '首なし騎士': '無頭騎士',
+  '骸骨船長': '骷髏船長',
+  '片腕の海賊': '獨臂海盜',
+  '骸骨砲手': '骷髏砲手',
+  '亡霊航海士': '幽靈航海士',
+  '骸骨船員': '骷髏船員',
+  'キョンシー': '殭屍',
+  '下級キョンシー': '下級殭屍',
+  '死者の武将': '亡靈武將',
+  '怒れる皇帝': '暴怒皇帝',
+  '骸骨ヴァイキング': '骷髏維京人',
+  '不死の戦士': '不死戰士',
+  '亡霊の祭司': '幽靈祭司',
+  '死者の族長': '亡靈族長',
+  '死者の魔術師': '亡靈魔術師',
+  '骸骨の死刑執行人': '骷髏劊子手',
+  '冥界の番人': '冥界守衛',
+  '冥界の王': '冥界之王',
+};
+
+export const TRAP_LABELS_ZH_TW = {
+  '地面トゲ': '地面尖刺',
+  '頭上トゲ': '頭頂尖刺',
+  '回転刃': '旋轉刀刃',
+  '巨大歯車': '巨大齒輪',
+  '障害物': '障礙物',
+  '段差': '石階',
+  '床槍': '地板長槍',
+  '落とし穴': '陷阱坑',
+  '崩れた甲板': '破損甲板',
+  '溶岩裂け目': '熔岩裂縫',
+  '崩落床': '崩塌地板',
+  '石柱プレス': '壓頂石柱',
+  '振り子罠': '擺錘陷阱',
+  '振り子ハンマー': '擺錘巨鎚',
+  '振り子船具': '擺盪船具',
+  '振り子斧': '擺錘巨斧',
+  '回転火炎棒': '旋轉火炎棒',
+  '食虫植物': '食人花',
+  '巨大蛇': '巨蛇',
+  '巨大な手': '巨大骨手',
+  'ミミック': '寶箱怪',
+  '火柱': '火柱',
+  '溶岩の波': '熔岩浪潮',
+  '矢': '箭矢',
+  '毒矢': '毒箭',
+  '槍': '飛槍',
+  '戦斧': '戰斧',
+  'ブーメラン': '迴力鏢',
+  '砲弾': '砲彈',
+  '火球': '火球',
+  '大岩': '巨岩',
+  '鉄球': '鐵球',
+  '大樽': '滾動木桶',
+  '雪玉': '巨大雪球',
+  '骸骨の頭': '彈跳骷髏頭',
+  '溶岩弾': '熔岩彈',
+  '落石': '落石',
+  '氷柱': '冰柱',
+  '矢の雨': '箭雨',
+  '落下石像': '墜落石像',
+  '落雷': '落雷',
+  '幽霊の群れ': '幽靈群',
+  'ドミノ石柱': '骨牌石柱',
+  '爆発樽': '火藥桶',
+  '爆発する樽': '炸藥桶',
+  '踏みスイッチ': '踩踏開關',
+  'シーソー床': '蹺蹺板甲板',
+  '流砂': '流沙',
+  'コンベア': '輸送帶',
+  '氷床': '冰面地板',
+  '強風': '強風',
+  '間欠泉': '間歇泉',
+  '飛来物': '飛來物',
+  '罠': '陷阱',
+};
+
 export function tStageName(stage, lang = currentLang) {
   if (!stage) return '';
   if (lang === 'en') return STAGE_NAMES_EN[stage.theme] || stage.name;
   if (lang === 'es') return STAGE_NAMES_ES[stage.theme] || stage.name;
   if (lang === 'pt-BR') return STAGE_NAMES_PT_BR[stage.theme] || stage.name;
+  if (lang === 'zh-TW') return STAGE_NAMES_ZH_TW[stage.theme] || stage.name;
   return stage.name;
 }
 
@@ -423,6 +538,7 @@ export function tLootName(stage, lang = currentLang) {
   if (lang === 'en') return LOOT_NAMES_EN[stage.theme] || stage.loot;
   if (lang === 'es') return LOOT_NAMES_ES[stage.theme] || stage.loot;
   if (lang === 'pt-BR') return LOOT_NAMES_PT_BR[stage.theme] || stage.loot;
+  if (lang === 'zh-TW') return LOOT_NAMES_ZH_TW[stage.theme] || stage.loot;
   return stage.loot;
 }
 
@@ -431,6 +547,7 @@ export function tActorName(name, lang = currentLang) {
   if (lang === 'en') return ACTOR_NAMES_EN[name] || name;
   if (lang === 'es') return ACTOR_NAMES_ES[name] || name;
   if (lang === 'pt-BR') return ACTOR_NAMES_PT_BR[name] || name;
+  if (lang === 'zh-TW') return ACTOR_NAMES_ZH_TW[name] || name;
   return name;
 }
 
@@ -439,6 +556,7 @@ export function tTrapLabel(label, lang = currentLang) {
   if (lang === 'en') return TRAP_LABELS_EN[label] || label;
   if (lang === 'es') return TRAP_LABELS_ES[label] || label;
   if (lang === 'pt-BR') return TRAP_LABELS_PT_BR[label] || label;
+  if (lang === 'zh-TW') return TRAP_LABELS_ZH_TW[label] || label;
   return label;
 }
 
@@ -710,6 +828,72 @@ export const SYSTEM_COPY = {
     canvasAllDefeatedFallback: 'TODOS DERROTADOS! PARA A SAÍDA!',
     canvasChainFallback: 'CADEIA!',
     canvasLastOneFallback: 'FALTA 1! ACABE COM ELE!',
+  },
+  'zh-TW': {
+    docTitle: '盜墓衝刺！ — Ver.10.0 GAME JAM EDITION | Tovrinea Studio',
+    gameAria: '盜墓衝刺！',
+    canvasAria: '格林與亡靈奔跑的關卡路線',
+    settingsAria: '音效、演出與顯示設定',
+    stageSelectAria: '選擇關卡',
+    langSwitchAria: '切換語言',
+    pauseTitleAttr: '暫停 (P / ESC)',
+    btnTitle: '回標題',
+    btnTitleAttr: '返回標題畫面',
+    muteTitleAttr: '切換靜音',
+    bgmTitleAttr: '背景音樂音量',
+    sfxTitleAttr: '音效音量',
+    shakeOn: '震動開',
+    shakeOff: '震動關',
+    shakeTitleAttr: '切換畫面震動',
+    fsEnterAttr: '切換為全螢幕顯示',
+    fsExitAttr: '退出全螢幕顯示',
+    fsExitError: '無法退出全螢幕顯示，請嘗試按下 ESC 鍵。',
+    fsStandaloneNotice: '目前正以主畫面網頁應用程式全螢幕模式執行。',
+    fsIosUnsupported: '在 iPhone 上，可透過 Safari 分享選單的「加入主畫面」以全螢幕啟動（也可直接在此遊玩）。',
+    fsUnsupported: '此瀏覽器不支援全螢幕顯示（可直接以一般畫面遊玩）。',
+    fsFailed: '無法切換至全螢幕顯示（可直接以一般畫面繼續遊玩）。',
+    progressLabel: '距離出口',
+    remainingLabel: '剩餘亡靈',
+    jumpAria: '跳躍',
+    controlHtml: '<kbd>SPACE</kbd> / 點擊 / 輕觸',
+    objective: '將所有亡靈的 HP 歸零並逃往出口',
+    calloutControls: '基本操作',
+    calloutHint: '攻略提示',
+    stageLocked: name => `${name}（尚未解鎖）`,
+    installAppLabel: '安裝應用程式',
+    installAppAttr: '安裝至主畫面或電腦作為應用程式遊玩',
+    installStarted: '正在開始安裝應用程式…',
+    installDone: '已安裝「盜墓衝刺！」！',
+    iosModalTitle: '加入主畫面的方法',
+    iosModalLead: '在 iPhone / iPad 上，可透過 Safari 的分享選單安裝為應用程式。',
+    iosStep1: '輕觸 Safari 的 <strong>分享按鈕（□↑）</strong>',
+    iosStep2: '捲動選單並選擇 <strong>「加入主畫面」</strong>',
+    iosStep3: '輕觸右上角的 <strong>「新增」</strong>，之後即可從主畫面全螢幕啟動',
+    iosModalClose: '關閉',
+    pwaUpdateText: '已有最新版本可供更新',
+    pwaUpdateNow: '立即更新',
+    pwaUpdating: '更新中…',
+    pwaUpdateLater: '稍後再說',
+    offlineBadge: '離線模式（可透過快取遊玩）',
+    orientRecommended: '建議使用橫向畫面遊玩',
+    orientPwaPortrait: '請將裝置轉為橫向',
+    // Canvas in-game callouts
+    canvasExit: '出口',
+    canvasWaitOverhead: '先別跳…',
+    canvasMultiTag: n => `×${n} 同時`,
+    canvasJumpNow: '就是現在！跳！',
+    canvasStepSwitch: '別跳、直接踩！',
+    canvasRetryOverhead: '上次擦身‧通過後再跳',
+    canvasRetrySwitch: '上次未觸發‧別跳直接踩',
+    canvasRetryGround: '上次擦身‧提早起跳',
+    canvasKillSync: '同步跳躍擊破！',
+    canvasKillSwitch: '開關連鎖擊破！',
+    canvasKillBait: '陷阱誘殺擊破！',
+    canvasHitFatal: label => `${label}擊破！`,
+    canvasHitDamage: label => `-1 ${label}`,
+    canvasAllDefeatedFallback: '亡靈全滅！衝向出口！',
+    canvasChainFallback: '連鎖發動！',
+    canvasLastOneFallback: '剩最後 1 隻！解決牠！',
   },
 };
 

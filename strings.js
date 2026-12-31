@@ -1,4 +1,4 @@
-import { getLang, isEn, isEs, isPtBr, tActorName, tTrapLabel } from './i18n.js?v=20261210-1';
+import { getLang, isEn, isEs, isPtBr, isZhTw, tActorName, tTrapLabel } from './i18n.js?v=20261210-1';
 
 const UI_LOCALES = {
   ja: {
@@ -113,6 +113,34 @@ const UI_LOCALES = {
     allDefeated: 'TODOS DERROTADOS! PARA A SAÍDA!',
     replay: 'DO COMEÇO',
   },
+  'zh-TW': {
+    title: '盜墓衝刺！',
+    genreLabel: '單鍵陷阱動作遊戲',
+    hook: '把敵人引進你閃過的陷阱！奪走七件傳說寶藏，將暴怒的亡靈通通送進陷阱、殺出一條逃生路！',
+    start: '開始遊戲',
+    resume: '繼續冒險',
+    run: '開跑！',
+    retry: '再跑一次',
+    retryWait: '重整架勢中…',
+    next: '前往下一關',
+    nextVault: '前往最終寶物殿',
+    back: '回標題',
+    clear: '關卡通關',
+    failed: '逃亡失敗',
+    ending: '死性不改的盜墓賊',
+    pauseTitle: '暫停中',
+    pauseStory: '稍微喘口氣。準備好了就繼續逃亡吧！\n（按 SPACE / 點擊 / P / ESC 繼續）',
+    resumePlay: '繼續逃亡',
+    grimCatchphrase: '「這次鐵定是輕鬆活！」',
+    epilogue: '格林終於解除詛咒，抱走堆積如山的龐大寶藏——這輩子再也不用工作啦！然而，寶藏堆裡卻藏著另一個新的詛咒……。',
+    tip: '亡靈頭上的 ♥ 代表耐力值。高空箭矢除了閃避，還能在通過後起跳誘殺後方亡靈；踩踏開關與崩塌地板也可以直接跑過去觸發！',
+    jump: '同步跳躍！',
+    airborne: '滯空中（等待落地）',
+    buffered: '已預約落地跳躍',
+    landed: '已落地‧可起跳',
+    allDefeated: '亡靈全滅！衝向出口！',
+    replay: '從頭挑戰',
+  },
 };
 
 const CHAIN_LABELS = {
@@ -167,6 +195,19 @@ const CHAIN_LABELS = {
     'hammer->collapse': 'PISO DESTRUÍDO!',
     'seesaw->launch': 'CATAPULTA!',
     _fallback: 'CADEIA!',
+  },
+  'zh-TW': {
+    'switch->domino': '開關連鎖！',
+    'switch->collapse': '冰面崩塌連鎖！',
+    'switch->spawner': '冰柱墜落連鎖！',
+    'boulder->domino': '巨岩骨牌連鎖！',
+    'snowball->domino': '雪球骨牌連鎖！',
+    'cannonball->explosion': '砲彈直擊大爆炸！',
+    'chainBarrel->explosion': '引爆連鎖！',
+    'deadTouch->explosion': '火藥桶引爆！',
+    'hammer->collapse': '巨鎚砸毀地板！',
+    'seesaw->launch': '蹺蹺板彈飛！',
+    _fallback: '連鎖發動！',
   },
 };
 
@@ -359,6 +400,53 @@ const REASONS = {
     barrelBomb: 'Explodido por um barril de pólvora.',
     remaining: 'Chegou à saída, mas ainda há mortos de pé!',
   },
+  'zh-TW': {
+    spike: '踩到了地面尖刺。',
+    pit: '掉進了陷阱坑。',
+    deck: '從破損甲板的縫隙掉了下去。',
+    lava: '掉進了滾燙的熔岩裂縫。',
+    collapse: '從崩塌的地板掉了下去。',
+    roof: '撞到了頭頂尖刺。',
+    blade: '被頭頂的旋轉刀刃切傷了。',
+    gear: '被巨大的齒輪捲進去了。',
+    low: '撞到了低矮的障礙物。',
+    wall: '沒能躍過石階。',
+    pulse: '碰到了突然刺出的地板長槍。',
+    press: '被墜落的壓頂石柱壓扁了。',
+    pendulum: '被擺錘陷阱掃中了。',
+    hammer: '被擺錘巨鎚轟飛了。',
+    firebar: '被旋轉火炎棒燒到了。',
+    chomp: '被食人花咬中了。',
+    snake: '被從地底竄出的巨蛇咬傷了。',
+    hand: '被從地底伸出的巨大骨手抓住了。',
+    mimic: '被偽裝成寶箱的寶箱怪咬中了。',
+    flame: '被噴湧而出的火柱燒傷了。',
+    lavaWave: '被席捲而來的熔岩浪潮吞噬了。',
+    arrow: '被迎面飛來的箭矢射中了。',
+    poisonArrow: '被飛來的毒箭擊中了。',
+    spear: '被水平飛來的長槍貫穿了。',
+    axe: '被飛來的戰斧砸中了。',
+    boomerang: '被來回飛舞的巨大迴力鏢打中了。',
+    cannonball: '被飛來的砲彈炸飛了。',
+    fireball: '被飛來的火球燒中了。',
+    boulder: '被滾動的巨岩輾過了。',
+    ironBall: '被彈跳的鐵球砸扁了。',
+    barrel: '被滾動的木桶撞飛了。',
+    snowball: '被滾動的巨大雪球捲進去了。',
+    skull: '撞上了彈跳的骷髏頭。',
+    lavaBall: '被彈跳的熔岩彈直接擊中了。',
+    rock: '被高空落下的落石砸中了。',
+    icicle: '被墜落的冰柱貫穿了。',
+    arrowRain: '被漫天箭雨射中了。',
+    statue: '被墜落的石像壓扁了。',
+    ember: '被傾瀉而下的熔岩彈雨燒傷了。',
+    lightning: '被落雷劈中了。',
+    ghostSwarm: '被蜂擁而至的幽靈群纏上了。',
+    domino: '被倒塌的骨牌石柱壓扁了。',
+    explosion: '被捲進了木桶大爆炸。',
+    barrelBomb: '被炸藥桶的爆炸波及了。',
+    remaining: '雖然跑到了出口，但還有亡靈沒解決！',
+  },
 };
 
 const loc = () => UI_LOCALES[getLang()] || UI_LOCALES.ja;
@@ -403,6 +491,7 @@ export const ui = {
     if (isEn()) return `1 LEFT! FINISH ${label}!`;
     if (isEs()) return `¡QUEDA 1! ¡REMATA A ${label}!`;
     if (isPtBr()) return `FALTA 1! ACABE COM ${label}!`;
+    if (isZhTw()) return `剩最後 1 隻！解決 ${label}！`;
     return `あと1体！ ${label} を仕留めろ！`;
   },
 
@@ -415,6 +504,7 @@ export const ui = {
     if (isEn()) return `Resume at ${ui.stage(index)} · ${name}`;
     if (isEs()) return `Seguir en ${ui.stage(index)} · ${name}`;
     if (isPtBr()) return `Retomar em ${ui.stage(index)} · ${name}`;
+    if (isZhTw()) return `接續進度　${ui.stage(index)}‧${name}`;
     return '再開地点　' + ui.stage(index) + '・' + name;
   },
 
@@ -422,6 +512,7 @@ export const ui = {
     if (isEn()) return `Cleared ${cleared} / ${total}`;
     if (isEs()) return `Completados ${cleared} / ${total}`;
     if (isPtBr()) return `Concluídas ${cleared} / ${total}`;
+    if (isZhTw()) return `已通關 ${cleared} / ${total}`;
     return 'クリア済み ' + cleared + ' / ' + total;
   },
 
@@ -429,6 +520,7 @@ export const ui = {
     if (isEn()) return `RELIC: ${name}`;
     if (isEs()) return `RELIQUIA: ${name}`;
     if (isPtBr()) return `RELÍQUIA: ${name}`;
+    if (isZhTw()) return `寶藏　${name}`;
     return '財宝　' + name;
   },
 
@@ -436,6 +528,7 @@ export const ui = {
     if (isEn()) return `Relics ${collected}/${total}`;
     if (isEs()) return `Reliquias ${collected}/${total}`;
     if (isPtBr()) return `Relíquias ${collected}/${total}`;
+    if (isZhTw()) return `傳說寶藏 ${collected}/${total}`;
     return `伝説の財宝 ${collected}/${total}`;
   },
 
@@ -447,6 +540,7 @@ export const ui = {
     if (isEn()) return `Defeated ${defeated} / ${total}`;
     if (isEs()) return `Derrotados ${defeated} / ${total}`;
     if (isPtBr()) return `Derrotados ${defeated} / ${total}`;
+    if (isZhTw()) return `已擊退 ${defeated} / ${total} 隻`;
     return `撃退 ${defeated} / ${total}体`;
   },
 
@@ -473,6 +567,10 @@ export const ui = {
       }
       return label ? `KO: ${label}!` : 'KO!';
     }
+    if (isZhTw()) {
+      if (count >= 2) return label ? `同時擊退 ${count} 隻!!（${label}）` : `同時擊退 ${count} 隻!!`;
+      return label ? `${label}擊破！` : '擊退！';
+    }
     if (count >= 2) return label ? `同時撃退 ${count}体!!（${label}）` : `同時撃退 ${count}体!!`;
     return label ? `${label}で撃破！` : '撃退！';
   },
@@ -491,6 +589,10 @@ export const ui = {
     if (isPtBr()) {
       if (chainType) return `KO por ${tLabel}! (${ui.chainLabel(chainType)} · ${tActor})`;
       return `KO por ${tLabel}! (${tActor})`;
+    }
+    if (isZhTw()) {
+      if (chainType) return `${tLabel}擊破！（${ui.chainLabel(chainType)}‧${tActor}）`;
+      return `${tLabel}擊破！（${tActor}）`;
     }
     if (chainType) return `${tLabel}で撃破！（${ui.chainLabel(chainType)}・${tActor}）`;
     return `${tLabel}で撃破！（${tActor}）`;
@@ -518,6 +620,13 @@ export const ui = {
         ground: 'pule antes',
       }[kind] || 'tente outro tempo';
     }
+    if (isZhTw()) {
+      return {
+        overhead: '通過後再跳',
+        switch: '別跳直接踩',
+        ground: '提早起跳',
+      }[kind] || '換個時機試試';
+    }
     return {
       overhead: '通過後に跳ぶ',
       switch: '跳ばずに踏む',
@@ -529,6 +638,7 @@ export const ui = {
     if (isEn()) return count >= 2 ? `${count}x HIT COMBO!` : '1 HIT!';
     if (isEs()) return count >= 2 ? `¡COMBO ×${count}!` : '¡1 GOLPE!';
     if (isPtBr()) return count >= 2 ? `COMBO ×${count}!` : '1 GOLPE!';
+    if (isZhTw()) return count >= 2 ? `${count} 連擊！` : '1 HIT!';
     return count >= 2 ? `${count}連続 HIT!` : '1 HIT!';
   },
 
@@ -536,6 +646,7 @@ export const ui = {
     if (isEn()) return `${count} ${count === 1 ? 'Pursuer' : 'Pursuers'} / ${totalHp} Total HP`;
     if (isEs()) return `${count} ${count === 1 ? 'Perseguidor' : 'Perseguidores'} / ${totalHp} HP`;
     if (isPtBr()) return `${count} ${count === 1 ? 'Perseguidor' : 'Perseguidores'} / ${totalHp} HP`;
+    if (isZhTw()) return `追擊亡靈 ${count} 隻 / 總計 HP ${totalHp}`;
     return `追跡者 ${count} 体 / 合計HP ${totalHp}`;
   },
 
@@ -697,6 +808,51 @@ export const ui = {
         if (summary.unpressedSwitches > 0) {
           const n = summary.unpressedSwitches;
           lines.push(`Você pulou ${n} ${n === 1 ? 'botão' : 'botões'} (corra no chão para apertar)`);
+        }
+      }
+      return lines.join('\n');
+    }
+
+    if (isZhTw()) {
+      const lines = [REASONS['zh-TW'][summary.cause] || '中了陷阱！'];
+      const remList = summary.survivors
+        .slice(0, 3)
+        .map(s => `${tActorName(s.name)}(♥${s.hp}/${s.maxHp})`)
+        .join('‧');
+      const more = summary.survivors.length > 3 ? ` 等共 ${summary.survivors.length} 隻` : '';
+
+      if (summary.cause === 'remaining') {
+        lines.push(`殘存：${remList}${more}（剩餘 HP ${summary.remainingHp}/${summary.totalHp}）`);
+        if (summary.hitCount > 0) {
+          const hitLocs = summary.recentHits.map(h => `${h.pct}% ${tTrapLabel(h.label)}`).join(' / ');
+          lines.push(`造成傷害 ${summary.hitCount} 次（最近：${hitLocs}）`);
+        } else {
+          lines.push('造成傷害 0 次（光靠閃避無法擊倒亡靈！）');
+        }
+        const passed = [];
+        for (const s of summary.survivors) {
+          for (const t of s.passedTraps) {
+            const action = t.hintKind === 'overhead' ? '（通過後再跳）' : t.hintKind === 'ground' ? '（提早起跳）' : '';
+            const text = `${t.pct}% ${tTrapLabel(t.label)}${action}`;
+            if (!passed.includes(text)) passed.push(text);
+          }
+        }
+        if (passed.length) {
+          lines.push(`亡靈躲過的陷阱：${passed.slice(-2).join(' / ')}`);
+        }
+        if (summary.unpressedSwitches > 0) {
+          lines.push(`未觸發的踩踏開關 ${summary.unpressedSwitches} 處（別跳直接踩可引發後方連鎖）`);
+        }
+      } else {
+        lines.push(`進度 ${summary.progressPct}% / 剩餘亡靈 ${summary.remainingCount} 隻（剩餘 HP ${summary.remainingHp}/${summary.totalHp}）`);
+        if (summary.hitCount > 0) {
+          const lastHit = summary.recentHits[summary.recentHits.length - 1];
+          lines.push(`造成傷害 ${summary.hitCount} 次（最近：${lastHit.pct}% ${tTrapLabel(lastHit.label)}）`);
+        } else if (summary.progressPct >= 20) {
+          lines.push('造成傷害 0 次（試著善用開關、提早起跳或高空陷阱！）');
+        }
+        if (summary.unpressedSwitches > 0) {
+          lines.push(`跳過的踩踏開關 ${summary.unpressedSwitches} 處（留在地面即可踩踏觸發）`);
         }
       }
       return lines.join('\n');

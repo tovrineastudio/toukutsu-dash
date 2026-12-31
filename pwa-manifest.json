@@ -1,7 +1,7 @@
 {
   "appId": "nox-lume-project-grim",
   "version": "10.0.0",
-  "coreVersion": "10.0.0-dfd3875651",
+  "coreVersion": "10.0.0-d11713dfde",
   "assetsVersion": "72c576c37c",
   "stats": {
     "coreCount": 23,

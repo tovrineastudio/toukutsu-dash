@@ -58,6 +58,10 @@ const TITLE_COPY_LOCALES = {
     main: 'Você pula. Os mortos pulam.',
     sub: 'Desvie da armadilha. Faça eles caírem nela. Roube sete relíquias lendárias e jogue os mortos nas armadilhas para escapar!',
   },
+  'zh-TW': {
+    main: '你一跳，亡靈也跟著跳。',
+    sub: '把敵人引進你閃過的陷阱！奪走七件傳說寶藏，將暴怒的亡靈通通送進陷阱、殺出一條逃生路！',
+  },
 };
 
 export const TITLE_COPY = {
@@ -416,6 +420,85 @@ export const STAGE_STORIES_PT_BR = {
   },
 };
 
+export const STAGE_STORIES_ZH_TW = {
+  tomb: {
+    story:
+      '為了奪取七件傳說寶藏，貪心的盜墓賊格林‧巴克利潛入古代墳墓。就在他抓起黃金聖甲蟲的瞬間，亡靈們全數甦醒！更糟的是，只要格林一跳，亡靈就會跟著一起跳的詭異詛咒竟然發動了。',
+    quote: '「這次鐵定是輕鬆活！……喂，這什麼鬼東西！？」',
+    controls:
+      '按 SPACE、點擊或輕觸即可跳躍。亡靈也會同時起跳——把敵人引進你閃過的陷阱，將他們全數擊退並逃往出口！',
+    hint:
+      '高空箭矢可以在通過後起跳，藉此狙擊後方的亡靈。也能善用踩踏開關與巨岩連鎖。亡靈頭上的愛心就是牠們的耐力值。',
+    clearStory:
+      '格林反過來利用詛咒成功脫身！帶著黃金聖甲蟲，他已經迫不及待要搶下一個寶藏了！',
+  },
+  jungle: {
+    story:
+      '「只要懂得利用詛咒，根本沒什麼好怕的！」這麼想著的格林闖進叢林神殿。結果一把搶走翡翠偶像，守護者們和巨大食人花立刻全醒了過來！',
+    quote: '「沒人說連植物也會發火啊！」',
+    controls: null,
+    hint: '善用流沙、石柱開關與高空毒箭，打亂後方亡靈的隊形吧。',
+    clearStory:
+      '成功帶走翡翠偶像！格林開始真心覺得自己是個天才盜墓賊了。',
+  },
+  crypt: {
+    story:
+      '在古老城堡的地下墓穴裡發現黃金聖杯！格林一拔起聖杯，身穿重甲的騎士，以及抱著自己頭顱的無頭騎士立刻站了起來。',
+    quote: '「你連頭都沒有還追得這麼起勁！？」',
+    controls: null,
+    hint: '活用踩踏開關、擺錘巨鎚、崩塌地板與高空戰斧，逐一擊潰頑強的騎士們。',
+    clearStory:
+      '甩開騎士團並順利帶走聖杯，格林的寶藏袋越來越沉重了。',
+  },
+  wreck: {
+    story:
+      '格林在沉船裡發現了沉睡的黃金王冠。才得意地戴到頭上試戴一下，骷髏船長就當場復活，下令海盜團展開猛烈砲擊！',
+    quote: '「喂，我只是借戴一下而已！」',
+    controls: null,
+    hint: '利用大砲砲彈、火藥桶引爆連鎖與蹺蹺板甲板，一舉擊退海盜團吧。',
+    clearStory:
+      '黃金王冠也收進寶藏袋了。格林的貪念已經徹底煞不住車。',
+  },
+  palace: {
+    story:
+      '潛入華麗地下宮殿的格林找到了皇帝的翡翠玉璽。一奪入手，不只武將和殭屍醒來，連暴怒的皇帝本人都親自追上來了！',
+    quote: '「皇帝陛下！有話邊跑邊說行不行！？」',
+    controls: null,
+    hint: '善用來回飛行的迴力鏢、陷阱開關、墜落石像，以及終盤的高空飛槍吧。',
+    clearStory:
+      '逃離皇帝的怒火並帶走翡翠玉璽，通往大寶物殿的路越來越近了。',
+  },
+  ice: {
+    story:
+      '在極寒墳墓中發現巨大的藍寶石！格林剛從結冰祭壇將它拔起，暴風雪瞬間席捲而來，維京亡靈大軍也跟著甦醒！',
+    quote: '「好冷！好可怕！但這顆寶石我絕不還！」',
+    controls: null,
+    hint: '善用打滑的冰面地板、強風、冰柱、踩踏開關、彈簧台與巨大雪球連鎖吧。',
+    clearStory:
+      '格林一邊發抖一邊帶著藍寶石逃出來了。地圖上顯示的最後一件寶藏，竟然就在冥界。',
+  },
+  lava: {
+    story:
+      '為了最後一件寶藏，格林終於踏進了冥界。在他抓起黑曜石秘寶的瞬間，整個冥界劇烈震動，暴怒的冥界之王赫然起身！',
+    quote: '「只要下半輩子不用工作，連冥界我都照偷！」',
+    controls: null,
+    hint: '善用間歇泉、旋轉火炎棒、熔岩浪潮、巨大骨手與終盤的火球攻勢吧。',
+    clearStory:
+      '七件寶藏全數集齊！紫色光芒照亮了地圖，顯現出通往秘密大寶物殿的道路。然而在寶藏袋裡，詛咒正不祥地脈動著。',
+    clearStoryPartial:
+      '格林帶走了黑曜石秘寶！但在寶藏袋裡，古代詛咒正不祥地脈動著。',
+    nextAction: '前往最終寶物殿',
+  },
+  vault: {
+    story:
+      '集齊七件寶藏，秘密大寶物殿終於開啟！然而最終防衛機關同時啟動，先前被擊退的八名亡靈再度集結。這次，他們絕不會放過寶藏與格林！',
+    quote: '「這次鐵定是輕鬆活！……怎麼又是你們！？」',
+    controls: null,
+    hint: '把至今學到的陷阱全用上！擊退全部八名亡靈，帶著龐大寶藏衝向出口！',
+    clearStory: null,
+  },
+};
+
 const ENDING_STORIES = {
   ja: {
     eyebrow: '全8ステージクリア',
@@ -457,6 +540,16 @@ const ENDING_STORIES = {
     credit: 'Developed by Tovrinea Studio',
     action: 'TÍTULO',
   },
+  'zh-TW': {
+    eyebrow: '全 8 關通關',
+    heading: '死性不改的盜墓賊',
+    epilogue:
+      '格林終於解除詛咒，抱走堆積如山的龐大寶藏——這輩子再也不用工作啦！然而，寶藏堆裡卻藏著另一個新的詛咒……。',
+    quote: '「下次也一定是輕鬆活！」',
+    finale: 'THE END...?',
+    credit: 'Developed by Tovrinea Studio',
+    action: '回標題',
+  },
 };
 
 export const ENDING_STORY = {
@@ -484,6 +577,9 @@ export function getStageStory(theme, lang = getLang()) {
   }
   if (lang === 'pt-BR' && STAGE_STORIES_PT_BR[theme]) {
     return { ...base, ...STAGE_STORIES_PT_BR[theme] };
+  }
+  if (lang === 'zh-TW' && STAGE_STORIES_ZH_TW[theme]) {
+    return { ...base, ...STAGE_STORIES_ZH_TW[theme] };
   }
   return base;
 }
