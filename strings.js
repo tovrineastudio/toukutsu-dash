@@ -1,4 +1,4 @@
-import { getLang, isEn, isEs, isPtBr, isZhTw, tActorName, tTrapLabel } from './i18n.js?v=20261210-1';
+import { getLang, isEn, isEs, isPtBr, isZhTw, isKoKr, tActorName, tTrapLabel } from './i18n.js?v=20261210-1';
 
 const UI_LOCALES = {
   ja: {
@@ -141,6 +141,34 @@ const UI_LOCALES = {
     allDefeated: '亡靈全滅！衝向出口！',
     replay: '從頭挑戰',
   },
+  'ko-KR': {
+    title: '도굴 대시!',
+    genreLabel: '원버튼 트랩 액션',
+    hook: '피한 함정에 적만 유인하라! 일곱 전설의 보물을 훔치고, 분노한 망자들을 함정에 빠뜨려 탈출하라!',
+    start: '게임 시작',
+    resume: '이어하기',
+    run: '달려라!',
+    retry: '다시 달리기',
+    retryWait: '자세 정비 중…',
+    next: '다음 스테이지',
+    nextVault: '최후의 보물전으로',
+    back: '타이틀로',
+    clear: '스테이지 클리어',
+    failed: '탈출 실패',
+    ending: '정신 못 차리는 도굴꾼',
+    pauseTitle: '일시정지',
+    pauseStory: '잠깐 한숨 돌리자. 준비가 되면 탈출을 재개하자!\n(SPACE / 클릭 / P / ESC로 재개)',
+    resumePlay: '탈출 재개',
+    grimCatchphrase: '「이번에야말로 식은 죽 먹기지!」',
+    epilogue: '마침내 저주를 풀고 막대한 보물을 손에 넣은 그림. 이제 평생 일하지 않고 놀며 살 수 있다! 하지만 보물 더미 속에는 또 다른 저주가 잠들어 있었다…….',
+    tip: '망자 머리 위의 ♥가 내구력이다. 높이 날아오는 화살은 피하는 것뿐 아니라, 지나간 뒤 점프해 뒤따르는 망자를 노릴 수 있다. 스위치나 무너지는 바닥은 밟고 지나가는 것도 방법이다.',
+    jump: '동조 점프!',
+    airborne: '공중 (착지 대기)',
+    buffered: '착지 점프 예약',
+    landed: '착지 · 점프 OK',
+    allDefeated: '망자 전멸! 출구로 달려라!',
+    replay: '처음부터 도전',
+  },
 };
 
 const CHAIN_LABELS = {
@@ -208,6 +236,19 @@ const CHAIN_LABELS = {
     'hammer->collapse': '巨鎚砸毀地板！',
     'seesaw->launch': '蹺蹺板彈飛！',
     _fallback: '連鎖發動！',
+  },
+  'ko-KR': {
+    'switch->domino': '스위치 연쇄!',
+    'switch->collapse': '빙판 붕괴 연쇄!',
+    'switch->spawner': '고드름 낙하 연쇄!',
+    'boulder->domino': '거대 바위 도미노!',
+    'snowball->domino': '눈덩이 도미노!',
+    'cannonball->explosion': '포탄 직격 대폭발!',
+    'chainBarrel->explosion': '유폭 연쇄!',
+    'deadTouch->explosion': '화약통 기폭!',
+    'hammer->collapse': '망치 바닥 파괴!',
+    'seesaw->launch': '시소 발사!',
+    _fallback: '연쇄 발동!',
   },
 };
 
@@ -447,6 +488,53 @@ const REASONS = {
     barrelBomb: '被炸藥桶的爆炸波及了。',
     remaining: '雖然跑到了出口，但還有亡靈沒解決！',
   },
+  'ko-KR': {
+    spike: '바닥 가시에 찔렸다.',
+    pit: '함정 구덩이에 빠졌다.',
+    deck: '부서진 갑판 틈새로 떨어졌다.',
+    lava: '용암 틈새로 떨어졌다.',
+    collapse: '무너진 바닥에서 떨어졌다.',
+    roof: '천장 가시에 부딪혔다.',
+    blade: '천장의 회전 톱날에 베였다.',
+    gear: '거대한 톱니바퀴에 휘말렸다.',
+    low: '낮은 장애물에 부딪혔다.',
+    wall: '돌턱을 넘지 못했다.',
+    pulse: '튀어나온 바닥 창에 찔렸다.',
+    press: '떨어지는 돌기둥에 깔렸다.',
+    pendulum: '진자 함정에 휘말렸다.',
+    hammer: '진자 망치에 날아가 버렸다.',
+    firebar: '회전하는 화염봉에 불탔다.',
+    chomp: '식인 식물에게 물렸다.',
+    snake: '땅속에서 튀어나온 거대 뱀에게 물렸다.',
+    hand: '땅속에서 뻗어 나온 거대 해골 손에 붙잡혔다.',
+    mimic: '보물 상자로 위장한 미믹에게 물렸다.',
+    flame: '치솟는 불기둥에 불탔다.',
+    lavaWave: '밀려오는 용암 파도에 휩쓸렸다.',
+    arrow: '앞에서 날아온 화살에 맞았다.',
+    poisonArrow: '날아온 독화살에 맞았다.',
+    spear: '수평으로 날아온 창에 꿰뚫렸다.',
+    axe: '날아온 전투 도끼에 맞았다.',
+    boomerang: '왕복하는 거대 부메랑에 맞았다.',
+    cannonball: '날아온 포탄에 날아가 버렸다.',
+    fireball: '날아온 화염구에 불탔다.',
+    boulder: '굴러오는 거대 바위에 깔렸다.',
+    ironBall: '튀어 오는 철구에 짓눌렸다.',
+    barrel: '굴러오는 통에 휘말렸다.',
+    snowball: '굴러오는 거대 눈덩이에 휩쓸렸다.',
+    skull: '튀는 해골 머리에 부딪혔다.',
+    lavaBall: '튀는 용암탄에 직격당했다.',
+    rock: '위에서 떨어진 낙석에 맞았다.',
+    icicle: '쏟아지는 고드름에 꿰뚫렸다.',
+    arrowRain: '화살비에 꿰뚫렸다.',
+    statue: '떨어진 석상에 깔렸다.',
+    ember: '쏟아지는 용암탄 비에 불탔다.',
+    lightning: '낙뢰에 맞았다.',
+    ghostSwarm: '몰려오는 유령 떼에 씌었다.',
+    domino: '쓰러진 도미노 돌기둥에 깔렸다.',
+    explosion: '통 폭발에 휘말렸다.',
+    barrelBomb: '폭발 통에 휘말렸다.',
+    remaining: '출구에 도착했지만, 아직 망자가 살아남아 있었다!',
+  },
 };
 
 const loc = () => UI_LOCALES[getLang()] || UI_LOCALES.ja;
@@ -492,6 +580,7 @@ export const ui = {
     if (isEs()) return `¡QUEDA 1! ¡REMATA A ${label}!`;
     if (isPtBr()) return `FALTA 1! ACABE COM ${label}!`;
     if (isZhTw()) return `剩最後 1 隻！解決 ${label}！`;
+    if (isKoKr()) return `마지막 1체! ${label} 처치하라!`;
     return `あと1体！ ${label} を仕留めろ！`;
   },
 
@@ -505,6 +594,7 @@ export const ui = {
     if (isEs()) return `Seguir en ${ui.stage(index)} · ${name}`;
     if (isPtBr()) return `Retomar em ${ui.stage(index)} · ${name}`;
     if (isZhTw()) return `接續進度　${ui.stage(index)}‧${name}`;
+    if (isKoKr()) return `이어하기 지점　${ui.stage(index)} · ${name}`;
     return '再開地点　' + ui.stage(index) + '・' + name;
   },
 
@@ -513,6 +603,7 @@ export const ui = {
     if (isEs()) return `Completados ${cleared} / ${total}`;
     if (isPtBr()) return `Concluídas ${cleared} / ${total}`;
     if (isZhTw()) return `已通關 ${cleared} / ${total}`;
+    if (isKoKr()) return `클리어 ${cleared} / ${total}`;
     return 'クリア済み ' + cleared + ' / ' + total;
   },
 
@@ -521,6 +612,7 @@ export const ui = {
     if (isEs()) return `RELIQUIA: ${name}`;
     if (isPtBr()) return `RELÍQUIA: ${name}`;
     if (isZhTw()) return `寶藏　${name}`;
+    if (isKoKr()) return `보물　${name}`;
     return '財宝　' + name;
   },
 
@@ -529,6 +621,7 @@ export const ui = {
     if (isEs()) return `Reliquias ${collected}/${total}`;
     if (isPtBr()) return `Relíquias ${collected}/${total}`;
     if (isZhTw()) return `傳說寶藏 ${collected}/${total}`;
+    if (isKoKr()) return `전설의 보물 ${collected}/${total}`;
     return `伝説の財宝 ${collected}/${total}`;
   },
 
@@ -541,6 +634,7 @@ export const ui = {
     if (isEs()) return `Derrotados ${defeated} / ${total}`;
     if (isPtBr()) return `Derrotados ${defeated} / ${total}`;
     if (isZhTw()) return `已擊退 ${defeated} / ${total} 隻`;
+    if (isKoKr()) return `격퇴 ${defeated} / ${total}체`;
     return `撃退 ${defeated} / ${total}体`;
   },
 
@@ -571,6 +665,10 @@ export const ui = {
       if (count >= 2) return label ? `同時擊退 ${count} 隻!!（${label}）` : `同時擊退 ${count} 隻!!`;
       return label ? `${label}擊破！` : '擊退！';
     }
+    if (isKoKr()) {
+      if (count >= 2) return label ? `동시 격퇴 ${count}체!! (${label})` : `동시 격퇴 ${count}체!!`;
+      return label ? `${label} 격파!` : '격퇴!';
+    }
     if (count >= 2) return label ? `同時撃退 ${count}体!!（${label}）` : `同時撃退 ${count}体!!`;
     return label ? `${label}で撃破！` : '撃退！';
   },
@@ -593,6 +691,10 @@ export const ui = {
     if (isZhTw()) {
       if (chainType) return `${tLabel}擊破！（${ui.chainLabel(chainType)}‧${tActor}）`;
       return `${tLabel}擊破！（${tActor}）`;
+    }
+    if (isKoKr()) {
+      if (chainType) return `${tLabel} 격파! (${ui.chainLabel(chainType)} · ${tActor})`;
+      return `${tLabel} 격파! (${tActor})`;
     }
     if (chainType) return `${tLabel}で撃破！（${ui.chainLabel(chainType)}・${tActor}）`;
     return `${tLabel}で撃破！（${tActor}）`;
@@ -627,6 +729,13 @@ export const ui = {
         ground: '提早起跳',
       }[kind] || '換個時機試試';
     }
+    if (isKoKr()) {
+      return {
+        overhead: '지나간 뒤 점프',
+        switch: '뛰지 말고 밟기',
+        ground: '일찍 점프',
+      }[kind] || '타이밍 조절';
+    }
     return {
       overhead: '通過後に跳ぶ',
       switch: '跳ばずに踏む',
@@ -639,6 +748,7 @@ export const ui = {
     if (isEs()) return count >= 2 ? `¡COMBO ×${count}!` : '¡1 GOLPE!';
     if (isPtBr()) return count >= 2 ? `COMBO ×${count}!` : '1 GOLPE!';
     if (isZhTw()) return count >= 2 ? `${count} 連擊！` : '1 HIT!';
+    if (isKoKr()) return count >= 2 ? `${count}연속 HIT!` : '1 HIT!';
     return count >= 2 ? `${count}連続 HIT!` : '1 HIT!';
   },
 
@@ -647,6 +757,7 @@ export const ui = {
     if (isEs()) return `${count} ${count === 1 ? 'Perseguidor' : 'Perseguidores'} / ${totalHp} HP`;
     if (isPtBr()) return `${count} ${count === 1 ? 'Perseguidor' : 'Perseguidores'} / ${totalHp} HP`;
     if (isZhTw()) return `追擊亡靈 ${count} 隻 / 總計 HP ${totalHp}`;
+    if (isKoKr()) return `추적자 ${count}체 / 총 HP ${totalHp}`;
     return `追跡者 ${count} 体 / 合計HP ${totalHp}`;
   },
 
@@ -853,6 +964,51 @@ export const ui = {
         }
         if (summary.unpressedSwitches > 0) {
           lines.push(`跳過的踩踏開關 ${summary.unpressedSwitches} 處（留在地面即可踩踏觸發）`);
+        }
+      }
+      return lines.join('\n');
+    }
+
+    if (isKoKr()) {
+      const lines = [REASONS['ko-KR'][summary.cause] || '함정에 걸리고 말았다.'];
+      const remList = summary.survivors
+        .slice(0, 3)
+        .map(s => `${tActorName(s.name)}(♥${s.hp}/${s.maxHp})`)
+        .join(' · ');
+      const more = summary.survivors.length > 3 ? ` 외 ${summary.survivors.length - 3}체` : '';
+
+      if (summary.cause === 'remaining') {
+        lines.push(`생존: ${remList}${more} (남은 HP ${summary.remainingHp}/${summary.totalHp})`);
+        if (summary.hitCount > 0) {
+          const hitLocs = summary.recentHits.map(h => `${h.pct}% ${tTrapLabel(h.label)}`).join(' / ');
+          lines.push(`가한 피해 ${summary.hitCount}회 (최근: ${hitLocs})`);
+        } else {
+          lines.push('가한 피해 0회 (피하기만 해서는 망자를 쓰러뜨릴 수 없다!)');
+        }
+        const passed = [];
+        for (const s of summary.survivors) {
+          for (const t of s.passedTraps) {
+            const action = t.hintKind === 'overhead' ? ' (지나간 뒤 점프)' : t.hintKind === 'ground' ? ' (일찍 점프)' : '';
+            const text = `${t.pct}% ${tTrapLabel(t.label)}${action}`;
+            if (!passed.includes(text)) passed.push(text);
+          }
+        }
+        if (passed.length) {
+          lines.push(`망자가 지나친 함정: ${passed.slice(-2).join(' / ')}`);
+        }
+        if (summary.unpressedSwitches > 0) {
+          lines.push(`미작동 발판 스위치 ${summary.unpressedSwitches}곳 (뛰지 않고 밟으면 뒤쪽 연쇄 발동)`);
+        }
+      } else {
+        lines.push(`진행도 ${summary.progressPct}% / 남은 망자 ${summary.remainingCount}체 (남은 HP ${summary.remainingHp}/${summary.totalHp})`);
+        if (summary.hitCount > 0) {
+          const lastHit = summary.recentHits[summary.recentHits.length - 1];
+          lines.push(`가한 피해 ${summary.hitCount}회 (최근: ${lastHit.pct}% ${tTrapLabel(lastHit.label)})`);
+        } else if (summary.progressPct >= 20) {
+          lines.push('가한 피해 0회 (스위치, 이른 점프, 공중 함정 유인을 노려 보자!)');
+        }
+        if (summary.unpressedSwitches > 0) {
+          lines.push(`뛰어넘은 발판 스위치 ${summary.unpressedSwitches}곳 (바닥으로 지나가면 작동)`);
         }
       }
       return lines.join('\n');

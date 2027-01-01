@@ -4,13 +4,13 @@
 // =============================================================================
 
 export const LANG_STORAGE_KEY = 'tovrinea.project-grim.lang.v1';
-export const SUPPORTED_LANGS = ['ja', 'en', 'es', 'pt-BR', 'zh-TW'];
+export const SUPPORTED_LANGS = ['ja', 'en', 'es', 'pt-BR', 'zh-TW', 'ko-KR'];
 
 let currentLang = readSavedLang();
 const listeners = new Set();
 
 function normalizeLang(value) {
-  if (value === 'en' || value === 'es' || value === 'pt-BR' || value === 'zh-TW') return value;
+  if (value === 'en' || value === 'es' || value === 'pt-BR' || value === 'zh-TW' || value === 'ko-KR') return value;
   return 'ja';
 }
 
@@ -41,6 +41,10 @@ export function isPtBr() {
 
 export function isZhTw() {
   return currentLang === 'zh-TW';
+}
+
+export function isKoKr() {
+  return currentLang === 'ko-KR';
 }
 
 export function setLang(nextLang) {
@@ -524,12 +528,123 @@ export const TRAP_LABELS_ZH_TW = {
   '罠': '陷阱',
 };
 
+export const STAGE_NAMES_KO_KR = {
+  tomb: '파라오의 고대 무덤',
+  jungle: '저주받은 밀림 신전',
+  crypt: '중세 지하 납골당',
+  wreck: '해적들의 난파선 묘지',
+  palace: '동양의 황제릉',
+  ice: '얼어붙은 고대 무덤',
+  lava: '명계 왕의 무덤',
+  vault: '망자들의 대역습',
+};
+
+export const LOOT_NAMES_KO_KR = {
+  tomb: '저주받은 황금 스카라베',
+  jungle: '비취 우상',
+  crypt: '기사의 성배',
+  wreck: '황금 왕관',
+  palace: '황제의 비취 옥새',
+  ice: '전설의 푸른 보석',
+  lava: '흑요석 비보',
+  vault: '그림의 막대한 보물',
+};
+
+export const ACTOR_NAMES_KO_KR = {
+  'グリム・バックリー': '그림 버클리',
+  '古代のミイラ': '고대 미라',
+  '骸骨兵士': '해골 병사',
+  '怒れるファラオ': '분노한 파라오',
+  '古代の槍兵': '고대 창병',
+  '仮面の戦士': '가면 전사',
+  '神殿の呪術師': '신전 주술사',
+  '神殿の守護者': '신전 수호자',
+  '重装甲の骸骨騎士': '중갑 해골 기사',
+  '下級骸骨騎士': '하급 해골 기사',
+  '首なし騎士': '머리 없는 기사',
+  '骸骨船長': '해골 선장',
+  '片腕の海賊': '외팔이 해적',
+  '骸骨砲手': '해골 포수',
+  '亡霊航海士': '망령 항해사',
+  '骸骨船員': '해골 선원',
+  'キョンシー': '강시',
+  '下級キョンシー': '하급 강시',
+  '死者の武将': '망자 무장',
+  '怒れる皇帝': '분노한 황제',
+  '骸骨ヴァイキング': '해골 바이킹',
+  '不死の戦士': '불사의 전사',
+  '亡霊の祭司': '망령 사제',
+  '死者の族長': '망자 족장',
+  '死者の魔術師': '망자 마술사',
+  '骸骨の死刑執行人': '해골 처형인',
+  '冥界の番人': '명계의 파수꾼',
+  '冥界の王': '명계의 왕',
+};
+
+export const TRAP_LABELS_KO_KR = {
+  '地面トゲ': '바닥 가시',
+  '頭上トゲ': '천장 가시',
+  '回転刃': '회전 톱날',
+  '巨大歯車': '거대 톱니바퀴',
+  '障害物': '장애물',
+  '段差': '돌턱',
+  '床槍': '바닥 창',
+  '落とし穴': '함정 구덩이',
+  '崩れた甲板': '부서진 갑판',
+  '溶岩裂け目': '용암 틈새',
+  '崩落床': '무너지는 바닥',
+  '石柱プレス': '돌기둥 프레스',
+  '振り子罠': '진자 함정',
+  '振り子ハンマー': '진자 망치',
+  '振り子船具': '흔들리는 돛대',
+  '振り子斧': '진자 도끼',
+  '回転火炎棒': '회전 화염봉',
+  '食虫植物': '식인 식물',
+  '巨大蛇': '거대 뱀',
+  '巨大な手': '거대 해골 손',
+  'ミミック': '미믹',
+  '火柱': '불기둥',
+  '溶岩の波': '용암 파도',
+  '矢': '화살',
+  '毒矢': '독화살',
+  '槍': '날아오는 창',
+  '戦斧': '전투 도끼',
+  'ブーメラン': '부메랑',
+  '砲弾': '포탄',
+  '火球': '화염구',
+  '大岩': '거대 바위',
+  '鉄球': '철구',
+  '大樽': '구르는 통',
+  '雪玉': '거대 눈덩이',
+  '骸骨の頭': '튀는 해골 머리',
+  '溶岩弾': '용암탄',
+  '落石': '낙석',
+  '氷柱': '고드름',
+  '矢の雨': '화살비',
+  '落下石像': '추락 석상',
+  '落雷': '낙뢰',
+  '幽霊の群れ': '유령 떼',
+  'ドミノ石柱': '도미노 돌기둥',
+  '爆発樽': '화약통',
+  '爆発する樽': '폭발 통',
+  '踏みスイッチ': '발판 스위치',
+  'シーソー床': '시소 바닥',
+  '流砂': '유사',
+  'コンベア': '컨베이어',
+  '氷床': '빙판',
+  '強風': '강풍',
+  '間欠泉': '간헐천',
+  '飛来物': '투사체',
+  '罠': '함정',
+};
+
 export function tStageName(stage, lang = currentLang) {
   if (!stage) return '';
   if (lang === 'en') return STAGE_NAMES_EN[stage.theme] || stage.name;
   if (lang === 'es') return STAGE_NAMES_ES[stage.theme] || stage.name;
   if (lang === 'pt-BR') return STAGE_NAMES_PT_BR[stage.theme] || stage.name;
   if (lang === 'zh-TW') return STAGE_NAMES_ZH_TW[stage.theme] || stage.name;
+  if (lang === 'ko-KR') return STAGE_NAMES_KO_KR[stage.theme] || stage.name;
   return stage.name;
 }
 
@@ -539,6 +654,7 @@ export function tLootName(stage, lang = currentLang) {
   if (lang === 'es') return LOOT_NAMES_ES[stage.theme] || stage.loot;
   if (lang === 'pt-BR') return LOOT_NAMES_PT_BR[stage.theme] || stage.loot;
   if (lang === 'zh-TW') return LOOT_NAMES_ZH_TW[stage.theme] || stage.loot;
+  if (lang === 'ko-KR') return LOOT_NAMES_KO_KR[stage.theme] || stage.loot;
   return stage.loot;
 }
 
@@ -548,6 +664,7 @@ export function tActorName(name, lang = currentLang) {
   if (lang === 'es') return ACTOR_NAMES_ES[name] || name;
   if (lang === 'pt-BR') return ACTOR_NAMES_PT_BR[name] || name;
   if (lang === 'zh-TW') return ACTOR_NAMES_ZH_TW[name] || name;
+  if (lang === 'ko-KR') return ACTOR_NAMES_KO_KR[name] || name;
   return name;
 }
 
@@ -557,6 +674,7 @@ export function tTrapLabel(label, lang = currentLang) {
   if (lang === 'es') return TRAP_LABELS_ES[label] || label;
   if (lang === 'pt-BR') return TRAP_LABELS_PT_BR[label] || label;
   if (lang === 'zh-TW') return TRAP_LABELS_ZH_TW[label] || label;
+  if (lang === 'ko-KR') return TRAP_LABELS_KO_KR[label] || label;
   return label;
 }
 
@@ -894,6 +1012,72 @@ export const SYSTEM_COPY = {
     canvasAllDefeatedFallback: '亡靈全滅！衝向出口！',
     canvasChainFallback: '連鎖發動！',
     canvasLastOneFallback: '剩最後 1 隻！解決牠！',
+  },
+  'ko-KR': {
+    docTitle: '도굴 대시! — Ver.10.0 GAME JAM EDITION | Tovrinea Studio',
+    gameAria: '도굴 대시!',
+    canvasAria: '그림과 망자들이 달리는 코스',
+    settingsAria: '사운드·연출·화면 설정',
+    stageSelectAria: '스테이지 선택',
+    langSwitchAria: '언어 전환',
+    pauseTitleAttr: '일시정지 (P / ESC)',
+    btnTitle: '타이틀로',
+    btnTitleAttr: '타이틀 화면으로 돌아가기',
+    muteTitleAttr: '음소거 전환',
+    bgmTitleAttr: 'BGM 볼륨',
+    sfxTitleAttr: '효과음 볼륨',
+    shakeOn: '흔들림 ON',
+    shakeOff: '흔들림 OFF',
+    shakeTitleAttr: '화면 흔들림 전환',
+    fsEnterAttr: '전체 화면으로 전환',
+    fsExitAttr: '전체 화면 해제',
+    fsExitError: '전체 화면을 해제할 수 없습니다. ESC 키를 눌러 보세요.',
+    fsStandaloneNotice: '홈 화면 웹 앱 전체 화면 모드로 실행 중입니다.',
+    fsIosUnsupported: 'iPhone에서는 Safari 공유 메뉴의 「홈 화면에 추가」로 전체 화면 실행이 가능합니다(일반 화면에서도 플레이할 수 있습니다).',
+    fsUnsupported: '이 브라우저는 전체 화면을 지원하지 않습니다(일반 화면 그대로 플레이할 수 있습니다).',
+    fsFailed: '전체 화면으로 전환할 수 없습니다(일반 화면 그대로 계속 플레이할 수 있습니다).',
+    progressLabel: '출구까지',
+    remainingLabel: '남은 망자',
+    jumpAria: '점프',
+    controlHtml: '<kbd>SPACE</kbd> / 클릭 / 탭',
+    objective: '모든 망자의 HP를 0으로 만들고 출구로 탈출하라',
+    calloutControls: '기본 조작',
+    calloutHint: '공략 힌트',
+    stageLocked: name => `${name} (잠김)`,
+    installAppLabel: '앱으로 설치',
+    installAppAttr: '홈 화면이나 PC에 앱으로 설치',
+    installStarted: '앱 설치를 시작했습니다.',
+    installDone: '도굴 대시! 설치가 완료되었습니다!',
+    iosModalTitle: '홈 화면에 추가하는 방법',
+    iosModalLead: 'iPhone / iPad에서는 Safari 공유 메뉴에서 앱으로 설치할 수 있습니다.',
+    iosStep1: 'Safari의 <strong>공유 버튼(□↑)</strong>을 탭하세요',
+    iosStep2: '메뉴를 스크롤하여 <strong>「홈 화면에 추가」</strong>를 선택하세요',
+    iosStep3: '오른쪽 위의 <strong>「추가」</strong>를 탭하면 다음부터 홈 화면에서 전체 화면으로 실행할 수 있습니다',
+    iosModalClose: '닫기',
+    pwaUpdateText: '최신 버전을 사용할 수 있습니다',
+    pwaUpdateNow: '지금 업데이트',
+    pwaUpdating: '업데이트 중…',
+    pwaUpdateLater: '나중에',
+    offlineBadge: '오프라인 모드 (캐시로 플레이 가능)',
+    orientRecommended: '가로 화면으로 플레이하는 것을 권장합니다',
+    orientPwaPortrait: '기기를 가로 방향으로 돌려 주세요',
+    // Canvas in-game callouts
+    canvasExit: '출구',
+    canvasWaitOverhead: '아직 뛰지 마…',
+    canvasMultiTag: n => `×${n} 동시`,
+    canvasJumpNow: '지금이야! 점프!',
+    canvasStepSwitch: '뛰지 말고 밟아!',
+    canvasRetryOverhead: '지난번 통과 · 지나간 뒤 점프',
+    canvasRetrySwitch: '지난번 미작동 · 뛰지 말고 밟기',
+    canvasRetryGround: '지난번 통과 · 일찍 점프',
+    canvasKillSync: '동조 점프로 격파!',
+    canvasKillSwitch: '스위치 연쇄로 격파!',
+    canvasKillBait: '피한 함정으로 격파!',
+    canvasHitFatal: label => `${label} 격파!`,
+    canvasHitDamage: label => `-1 ${label}`,
+    canvasAllDefeatedFallback: '망자 전멸! 출구로 달려라!',
+    canvasChainFallback: '연쇄 발동!',
+    canvasLastOneFallback: '마지막 1체! 마무리하라!',
   },
 };
 

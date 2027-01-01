@@ -1170,12 +1170,12 @@ button:disabled { opacity: .67; cursor: default }
   box-shadow: inset 0 1.5px 0 rgba(255, 240, 196, .18), 0 4px 0 #120818, 0 8px 18px rgba(0, 0, 0, .66);
 }
 .lang-btn {
-  min-width: 32px;
+  min-width: 30px;
   min-height: 32px;
-  padding: 4px 7px;
-  font-size: 11.5px;
+  padding: 4px 6px;
+  font-size: 11px;
   font-weight: 900;
-  letter-spacing: .04em;
+  letter-spacing: .03em;
   line-height: 1;
   white-space: nowrap;
   color: #d9c7b2;
@@ -1401,4 +1401,86 @@ html[lang="zh-TW"] .panel[data-mode="ending"][data-has-art="true"] h1 {
 html[lang="zh-TW"] .hud strong {
   font-size: 19px;
 }
+
+/* Korean (ko-KR) Hangul font stack, word-boundary wrapping (keep-all) & display typography */
+html[lang="ko-KR"],
+html[lang="ko-KR"] body,
+html[lang="ko-KR"] button,
+html[lang="ko-KR"] input {
+  font-family: "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", "Nanum Gothic", system-ui, sans-serif;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+html[lang="ko-KR"] .panel[data-mode="title"] h1 {
+  font-family: "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+  font-size: 62px;
+  font-weight: 900;
+  line-height: 1.04;
+  letter-spacing: .02em;
+  margin: 4px 0 8px;
+  white-space: nowrap;
+  color: #ffdf85;
+  -webkit-text-stroke: 2px #1c0b1c;
+  text-shadow:
+    0 5px 0 #7a3e1c,
+    0 9px 0 #180a1a,
+    0 0 22px rgba(178, 92, 255, 0.52),
+    0 14px 28px rgba(6, 3, 12, 0.85);
+}
+html[lang="ko-KR"] .panel-copy,
+html[lang="ko-KR"] .panel-callout,
+html[lang="ko-KR"] .panel-quote,
+html[lang="ko-KR"] .panel p {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+html[lang="ko-KR"] .panel[data-mode="title"][data-has-art="true"] p {
+  font-size: 13px;
+  line-height: 1.44;
+}
+html[lang="ko-KR"] .panel[data-mode="intro"] h1 {
+  font-size: 26px;
+  line-height: 1.15;
+}
+html[lang="ko-KR"] .panel[data-mode="intro"] #story {
+  font-size: 13px;
+  line-height: 1.44;
+}
+html[lang="ko-KR"] .panel[data-mode="intro"] .panel-quote {
+  font-size: 13px;
+  line-height: 1.38;
+}
+html[lang="ko-KR"] .panel-callout {
+  font-size: 11.8px;
+  line-height: 1.38;
+}
+html[lang="ko-KR"] .panel[data-mode="cleared"] #story {
+  font-size: 15.5px;
+  line-height: 1.52;
+}
+html[lang="ko-KR"] .panel[data-mode="ending"][data-has-art="true"] h1 {
+  font-size: 27px;
+  line-height: 1.12;
+}
+html[lang="ko-KR"] .panel[data-mode="ending"][data-has-art="true"] #story {
+  font-size: 11.8px;
+  line-height: 1.36;
+}
+html[lang="ko-KR"] .panel[data-mode="failed"] .panel-content {
+  width: 465px;
+}
+html[lang="ko-KR"] .panel[data-mode="failed"] p {
+  font-size: 13.8px;
+  line-height: 1.46;
+}
+html[lang="ko-KR"] .hud strong {
+  font-size: 19px;
+}
+html[lang="ko-KR"] .feedback {
+  font-size: 21px;
+}
+html[lang="ko-KR"] footer {
+  font-size: 12.5px;
+}
+
 
